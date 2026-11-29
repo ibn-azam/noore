@@ -50,9 +50,16 @@ function WishlistPage() {
     toast.success("Product removed from wishlist.");
   };
 
-  const handleAddToCart = (product) => {
-    addToCart(product);
-    toast.success(`${product.name} added to cart!`);
+  const handleAddToCart = async (product) => {
+    // addToCart expects a product id, not the whole product object
+    const productId = product?._id ?? product?.id;
+    const result = await addToCart(productId);
+
+    if (result.success) {
+      toast.success(`${product.name} added to cart!`);
+    } else {
+      toast.error(result.message || "Failed to add to cart.");
+    }
   };
 
   return (

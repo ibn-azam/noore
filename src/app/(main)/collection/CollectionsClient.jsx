@@ -24,9 +24,14 @@ export default function CollectionsClient({ perfumes = [] }) {
   const { addToCart, cartCount } = useCart();
 
   // Add product to cart
-  const handleAddToCart = (product) => {
-    addToCart(product);
-    toast.success(`${product.name} added to cart.`);
+    const handleAddToCart = async (product) => {
+    const result = await addToCart(product._id);
+
+    if (result.success) {
+      toast.success("Added to cart");
+    } else {
+      toast.error(result.message || "Failed to add to cart.");
+    }
   };
 
   // Get categories automatically from database products

@@ -80,7 +80,7 @@ export default async function PerfumeDetailsPage({ params }) {
             <Image
                 width={800}
                 height={800}
-              src={perfume.image}
+              src={perfume.image}   
               alt={perfume.name}
               className="aspect-square w-full object-cover"
             />
