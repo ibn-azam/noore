@@ -39,7 +39,7 @@ const features = [
 
 const WhyChooseUs = () => {
   return (
-    <section className="bg-[#F8F5EF] py-20 md:py-28">
+    <section className="bg-[#F8F5EF] py-5 md:py-10">
       <div className="container-custom">
 
         {/* Section Heading */}

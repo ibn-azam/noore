@@ -11,7 +11,6 @@ import {
 } from "@gravity-ui/icons";
 import { useCart } from "@/components/CartProvider";
 
-const WHATSAPP_NUMBER = "8801753071140";
 
 // ---- numeric helpers -----------------------------------------------------
 function num(value) {
@@ -230,14 +229,11 @@ export default function CartPage() {
               </p>
 
               <Link
-                href={checkoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 flex w-full items-center justify-center gap-2 bg-[#25221F] px-5 py-4 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#B08D57]"
-              >
-                Continue on WhatsApp
-                <ArrowUpRight width={15} height={15} />
-              </Link>
+  href="/checkout"
+  className="block w-full bg-[#25221F] px-6 py-4 text-center text-xs tracking-[0.2em] text-white transition hover:bg-[#B08D57]"
+>
+  PROCEED TO CHECKOUT
+</Link>
             </aside>
           </div>
         )}

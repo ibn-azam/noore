@@ -38,45 +38,49 @@ const FeaturedCollection = async () => {
     >
       <div className="container-custom">
 
-        {/* Section Heading */}
-        <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-px w-8 bg-[#B08D57]" />
+       
+{/* Section Heading */}
+<div className="mb-14 text-center md:mb-16">
+  {/* Eyebrow */}
+  <div className="mb-5 flex items-center justify-center gap-3">
+    <span className="h-px w-8 bg-[#B08D57]" />
 
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#B08D57]">
-                The Noore Collection
-              </span>
+    <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#B08D57] sm:text-xs">
+      The Noore Collection
+    </span>
 
-              <span className="h-px w-8 bg-[#B08D57]" />
-            </div>
+    <span className="h-px w-8 bg-[#B08D57]" />
+  </div>
 
-            <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-tight text-[#25221F] sm:text-5xl md:text-6xl">
-              Discover Your
-              <span className="block italic text-[#B08D57]">
-                Signature Scent.
-              </span>
-            </h2>
+  {/* Heading */}
+  <h2 className="mx-auto max-w-3xl font-[var(--font-heading)] text-4xl font-medium leading-[1.15] text-[#25221F] sm:text-5xl md:text-6xl">
+    Discover Your
+    <span className="mt-1 block italic text-[#B08D57]">
+      Signature Scent.
+    </span>
+  </h2>
 
-            <p className="mt-5 max-w-md text-sm leading-7 text-[#77716A] md:text-base">
-              Explore our carefully selected fragrances, created to
-              complement your personality and leave a lasting impression.
-            </p>
-          </div>
+  {/* Description */}
+  <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-[#77716A] md:text-base">
+    Explore our carefully selected fragrances, created to
+    complement your personality and leave a lasting impression.
+  </p>
 
-          <Link
-            href="/collection"
-            className="group inline-flex w-fit items-center gap-3 border-b border-[#B08D57] pb-2 text-sm font-semibold text-[#25221F] transition-colors hover:text-[#B08D57]"
-          >
-            Explore All Fragrances
+  {/* Explore Button */}
+  <Link
+    href="/collection"
+    className="group mt-8 inline-flex items-center gap-3 border-b border-[#B08D57] pb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#25221F] transition-colors duration-300 hover:text-[#B08D57]"
+  >
+    Explore All Fragrances
 
-            <ArrowUpRight
-              width={17}
-              height={17}
-              className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-            />
-          </Link>
-        </div>
+    <ArrowUpRight
+      width={16}
+      height={16}
+      className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+    />
+  </Link>
+</div>
+
 
         {/* Product Grid */}
         {products.length > 0 ? (
