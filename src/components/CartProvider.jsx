@@ -1,6 +1,7 @@
 
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import {
   createContext,
   useCallback,
@@ -140,12 +141,14 @@ export function CartProvider({ children }) {
             message: "Missing product id.",
           };
         }
+        const {data:tokenData} = await authClient.token()
 
         try {
           const response = await fetch("/api/cart", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
+              authorization:`Bearer ${tokenData?.token}`
             },
             credentials: "include",
             body: JSON.stringify({ productId }),

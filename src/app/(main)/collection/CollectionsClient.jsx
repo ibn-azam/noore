@@ -14,7 +14,7 @@ import {
 import { useCart } from "@/components/CartProvider";
 import { toast } from "sonner";
 
-const WHATSAPP_NUMBER = "8801753071140";
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
 export default function CollectionsClient({ perfumes = [] }) {
   const [search, setSearch] = useState("");

@@ -1,19 +1,16 @@
-
 import { auth } from "@/lib/auth";
 
 export async function expressApi(request, endpoint) {
   try {
-    // Get JWT directly from Better Auth using the request cookies
-    const { token } = await auth.api.getToken({
+    const result = await auth.api.getToken({
       headers: request.headers,
     });
 
+    const token = result?.token;
+
     if (!token) {
       return Response.json(
-        {
-          success: false,
-          message: "JWT token not available.",
-        },
+        { success: false, message: "JWT token not available." },
         { status: 401 }
       );
     }
@@ -55,10 +52,7 @@ export async function expressApi(request, endpoint) {
     console.error("Express API Error:", error);
 
     return Response.json(
-      {
-        success: false,
-        message: error.message || "Something went wrong.",
-      },
+      { success: false, message: error.message || "Something went wrong." },
       { status: 500 }
     );
   }
