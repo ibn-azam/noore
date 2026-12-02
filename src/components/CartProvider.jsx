@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -9,23 +10,21 @@ import {
   useRef,
   useState,
 } from "react";
+
 const CartContext = createContext(null);
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+// ---- safe number helpers ----
 
-// ---- safe number helpers -------------------------------------------------
 function toNumber(value, fallback = 0) {
   const n = Number(value);
   return Number.isFinite(n) ? n : fallback;
 }
 
-// quantity must be a whole number >= 1
 function isValidQuantity(value) {
   const n = Number(value);
   return Number.isInteger(n) && n >= 1;
 }
 
-// never let a non-JSON / empty body throw
 async function readJson(response) {
   try {
     return await response.json();
@@ -34,110 +33,120 @@ async function readJson(response) {
   }
 }
 
-// ---- provider ------------------------------------------------------------
+// ---- provider ----
+
 export function CartProvider({ children }) {
   const [cart, setCart] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [pendingCount, setPendingCount] = useState(0);
 
-  // ignore stale responses (out-of-order / after logout / after unmount)
   const requestSeq = useRef(0);
-  // serialize cart mutations so rapid clicks can't race
   const mutationQueue = useRef(Promise.resolve());
 
-  // Fetch cart from backend
+  // Fetch cart
   const fetchCart = useCallback(async () => {
     const seq = ++requestSeq.current;
 
     try {
-      const response = await fetch(`${API_URL}/api/cart`, {
-        credentials: "include",
+      const response = await fetch("/api/cart", {
+        method: "GET",
         cache: "no-store",
+        credentials: "include",
       });
 
       const result = await readJson(response);
 
-      // a newer request (or logout/unmount) has superseded this one
       if (seq !== requestSeq.current) {
         return { success: false, message: "Stale cart request." };
       }
 
       if (!response.ok) {
         const message =
-          result?.message || `Failed to load cart (${response.status}).`;
+          result?.message || "Failed to load cart.";
+
         setError(message);
         return { success: false, message };
       }
 
-      // require a real array; don't store undefined/null that would crash reduce
       if (!result?.success || !Array.isArray(result.items)) {
         const message =
-          result?.message || "Unexpected cart response from server.";
+          result?.message || "Unexpected cart response.";
+
         setError(message);
         return { success: false, message };
       }
 
       setCart(result.items);
       setError(null);
+
       return { success: true };
     } catch (err) {
+      const message = err?.message || "Failed to load cart.";
+
       if (seq === requestSeq.current) {
-        setError(err?.message || "Failed to load cart.");
+        setError(message);
       }
-      return { success: false, message: err?.message };
+
+      return { success: false, message };
     } finally {
-      // only the newest request controls `loading`
       if (seq === requestSeq.current) {
         setLoading(false);
       }
     }
   }, []);
 
-  // initial load.
-  // No synchronous setState in the effect body; async IIFE + cancellation.
+  // Initial cart loading
   useEffect(() => {
     let cancelled = false;
 
-    (async () => {
+    const loadCart = async () => {
       if (!cancelled) {
         await fetchCart();
       }
-    })();
+    };
+
+    loadCart();
 
     return () => {
       cancelled = true;
-      // invalidate any in-flight request so it can't set state afterwards
       requestSeq.current += 1;
     };
   }, [fetchCart]);
 
-  // run mutations one-at-a-time (FIFO), never in parallel
+  // Queue mutations
   const runMutation = useCallback((task) => {
     setPendingCount((n) => n + 1);
+
     const result = mutationQueue.current.then(task, task);
-    // keep the queue alive regardless of outcome
+
     mutationQueue.current = result.then(
       () => {},
       () => {}
     );
-    return result.finally(() => setPendingCount((n) => n - 1));
+
+    return result.finally(() => {
+      setPendingCount((n) => n - 1);
+    });
   }, []);
 
-  // Add product (backend adds quantity 1; sends { productId })
+  // Add to cart
   const addToCart = useCallback(
     (productId) =>
       runMutation(async () => {
-        if (productId == null || productId === "") {
-          const message = "Missing product id.";
-          setError(message);
-          return { success: false, message };
+        if (!productId) {
+          return {
+            success: false,
+            message: "Missing product id.",
+          };
         }
 
         try {
-          const response = await fetch(`${API_URL}/api/cart`, {
+          const response = await fetch("/api/cart", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+            },
             credentials: "include",
             body: JSON.stringify({ productId }),
           });
@@ -145,129 +154,145 @@ export function CartProvider({ children }) {
           const result = await readJson(response);
 
           if (!response.ok) {
-            const message =
-              result?.message || `Failed to add to cart (${response.status}).`;
-            setError(message);
-            return { success: false, message };
+            throw new Error(
+              result?.message || "Failed to add product."
+            );
           }
 
           await fetchCart();
-          return { success: true, message: result?.message };
+
+          return {
+            success: true,
+            message: result?.message,
+          };
         } catch (err) {
-          const message = err?.message || "Failed to add to cart.";
-          setError(message);
-          return { success: false, message };
+          setError(err.message);
+
+          return {
+            success: false,
+            message: err.message,
+          };
         }
       }),
     [fetchCart, runMutation]
   );
 
-  // Update quantity (absolute; whole number >= 1; 0/invalid is rejected)
+  // Update quantity
   const updateQuantity = useCallback(
     (productId, quantity) =>
       runMutation(async () => {
-        if (productId == null || productId === "") {
-          const message = "Missing product id.";
-          setError(message);
-          return { success: false, message };
+        if (!productId || !isValidQuantity(quantity)) {
+          return {
+            success: false,
+            message: "Invalid product or quantity.",
+          };
         }
-
-        if (!isValidQuantity(quantity)) {
-          const message = "Quantity must be a whole number of at least 1.";
-          setError(message);
-          return { success: false, message };
-        }
-
-        const qty = Number(quantity);
 
         try {
           const response = await fetch(
-            `${API_URL}/api/cart/${encodeURIComponent(productId)}`,
+            `/api/cart/${encodeURIComponent(productId)}`,
             {
               method: "PATCH",
-              headers: { "Content-Type": "application/json" },
+              headers: {
+                "Content-Type": "application/json",
+              },
               credentials: "include",
-              body: JSON.stringify({ quantity: qty }),
+              body: JSON.stringify({
+                quantity: Number(quantity),
+              }),
             }
           );
 
           const result = await readJson(response);
 
           if (!response.ok) {
-            const message =
-              result?.message || `Failed to update quantity (${response.status}).`;
-            setError(message);
-            return { success: false, message };
+            throw new Error(
+              result?.message || "Failed to update quantity."
+            );
           }
 
           await fetchCart();
-          return { success: true, message: result?.message };
+
+          return {
+            success: true,
+            message: result?.message,
+          };
         } catch (err) {
-          const message = err?.message || "Failed to update quantity.";
-          setError(message);
-          return { success: false, message };
+          setError(err.message);
+
+          return {
+            success: false,
+            message: err.message,
+          };
         }
       }),
     [fetchCart, runMutation]
   );
 
-  // Remove product
+  // Remove from cart
   const removeFromCart = useCallback(
     (productId) =>
       runMutation(async () => {
-        if (productId == null || productId === "") {
-          const message = "Missing product id.";
-          setError(message);
-          return { success: false, message };
+        if (!productId) {
+          return {
+            success: false,
+            message: "Missing product id.",
+          };
         }
 
         try {
           const response = await fetch(
-            `${API_URL}/api/cart/${encodeURIComponent(productId)}`,
+            `/api/cart/${encodeURIComponent(productId)}`,
             {
               method: "DELETE",
               credentials: "include",
             }
           );
 
-          // body is optional; read defensively (empty 204 is fine)
           const result = await readJson(response);
 
           if (!response.ok) {
-            const message =
-              result?.message || `Failed to remove item (${response.status}).`;
-            setError(message);
-            return { success: false, message };
+            throw new Error(
+              result?.message || "Failed to remove product."
+            );
           }
 
-          // always refresh; don't require a JSON body from DELETE
           await fetchCart();
-          return { success: true, message: result?.message };
+
+          return {
+            success: true,
+            message: result?.message,
+          };
         } catch (err) {
-          const message = err?.message || "Failed to remove item.";
-          setError(message);
-          return { success: false, message };
+          setError(err.message);
+
+          return {
+            success: false,
+            message: err.message,
+          };
         }
       }),
     [fetchCart, runMutation]
   );
 
-  // Clear local cart (e.g. after logout) without hitting the backend
+  // Clear cart locally
   const clearCart = useCallback(() => {
-    requestSeq.current += 1; // invalidate in-flight requests
+    requestSeq.current += 1;
     setCart([]);
     setError(null);
   }, []);
 
-  // ---- cart calculations (numeric-safe) ----------------------------------
+  // Cart calculations
   const cartCount = cart.reduce(
-    (total, item) => total + Math.max(0, toNumber(item?.quantity, 0)),
+    (total, item) =>
+      total + Math.max(0, toNumber(item?.quantity)),
     0
   );
 
   const cartTotal = cart.reduce(
     (total, item) =>
-      total + toNumber(item?.price, 0) * toNumber(item?.quantity, 0),
+      total +
+      toNumber(item?.price) * toNumber(item?.quantity),
     0
   );
 
@@ -311,7 +336,9 @@ export function useCart() {
   const context = useContext(CartContext);
 
   if (!context) {
-    throw new Error("useCart must be used inside CartProvider");
+    throw new Error(
+      "useCart must be used inside CartProvider"
+    );
   }
 
   return context;
