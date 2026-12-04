@@ -5,67 +5,55 @@ import React from "react";
 import { ArrowRight, Eye } from "lucide-react";
 import Link from "next/link";
 
-const recentOrders = [
-  {
-    id: "#NR-1001",
-    customer: "Ayesha Rahman",
-    email: "ayesha@example.com",
-    product: "Oud Royale",
-    date: "Nov 25, 2026",
-    amount: 1850,
-    payment: "Cash on Delivery",
-    status: "Delivered",
-  },
-  {
-    id: "#NR-1002",
-    customer: "Tanvir Ahmed",
-    email: "tanvir@example.com",
-    product: "Velvet Bloom",
-    date: "Nov 24, 2026",
-    amount: 1550,
-    payment: "Online Payment",
-    status: "Processing",
-  },
-  {
-    id: "#NR-1003",
-    customer: "Nusrat Jahan",
-    email: "nusrat@example.com",
-    product: "Midnight Musk",
-    date: "Nov 24, 2026",
-    amount: 1750,
-    payment: "Cash on Delivery",
-    status: "Pending",
-  },
-  {
-    id: "#NR-1004",
-    customer: "Sakib Hasan",
-    email: "sakib@example.com",
-    product: "Amber Essence",
-    date: "Nov 23, 2026",
-    amount: 1950,
-    payment: "Online Payment",
-    status: "Cancelled",
-  },
-  {
-    id: "#NR-1005",
-    customer: "Maliha Chowdhury",
-    email: "maliha@example.com",
-    product: "Oud Royale",
-    date: "Nov 22, 2026",
-    amount: 1850,
-    payment: "Cash on Delivery",
-    status: "Delivered",
-  },
-];
-
 const statusStyles = {
   Delivered: "bg-emerald-50 text-emerald-700",
   Processing: "bg-blue-50 text-blue-700",
+  Confirmed: "bg-indigo-50 text-indigo-700",
+  Shipped: "bg-purple-50 text-purple-700",
   Pending: "bg-amber-50 text-amber-700",
   Cancelled: "bg-red-50 text-red-700",
 };
 
-function RecentOrders() {
+function RecentOrders({ orders = [], loading = false }) {
+  // Show the five newest orders
+  const recentOrders = [...orders]
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() -
+        new Date(a.createdAt).getTime()
+    )
+    .slice(0, 5);
+
+  const formatDate = (date) => {
+    if (!date) return "—";
+
+    return new Date(date).toLocaleDateString("en-BD", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
+  const formatCurrency = (amount) =>
+    `৳ ${Number(amount || 0).toLocaleString("en-BD")}`;
+
+  const getOrderId = (id) =>
+    id ? `#NR-${id.slice(-6).toUpperCase()}` : "—";
+
+  const getProductNames = (items = []) => {
+    if (!items.length) return "No products";
+
+    const firstProduct =
+      items[0].name ||
+      items[0].productName ||
+      items[0].title ||
+      "Product";
+
+    return items.length > 1
+      ? `${firstProduct} +${items.length - 1} more`
+      : firstProduct;
+  };
+
   return (
     <section className="overflow-hidden rounded-2xl border border-[#E8E1D6] bg-white">
       {/* Header */}
@@ -105,61 +93,79 @@ function RecentOrders() {
           </thead>
 
           <tbody className="divide-y divide-[#F0EBE3]">
-            {recentOrders.map((order) => (
-              <tr
-                key={order.id}
-                className="transition-colors hover:bg-[#FDFBF7]"
-              >
-                <td className="px-5 py-4 text-sm font-semibold text-[#B08D57]">
-                  {order.id}
-                </td>
-
-                <td className="px-5 py-4">
-                  <p className="text-sm font-semibold text-[#25221F]">
-                    {order.customer}
-                  </p>
-                  <p className="mt-1 text-xs text-[#A49D93]">
-                    {order.email}
-                  </p>
-                </td>
-
-                <td className="px-5 py-4 text-sm text-[#55504A]">
-                  {order.product}
-                </td>
-
-                <td className="px-5 py-4 text-sm text-[#77716A]">
-                  {order.date}
-                </td>
-
-                <td className="px-5 py-4 text-sm font-semibold text-[#25221F]">
-                  ৳ {order.amount.toLocaleString("en-BD")}
-                </td>
-
-                <td className="px-5 py-4 text-sm text-[#77716A]">
-                  {order.payment}
-                </td>
-
-                <td className="px-5 py-4">
-                  <span
-                    className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
-                      statusStyles[order.status]
-                    }`}
-                  >
-                    {order.status}
-                  </span>
-                </td>
-
-                <td className="px-5 py-4 text-right">
-                  <Link
-                    href={`/dashboard/admin/orders`}
-                    aria-label={`View ${order.id}`}
-                    className="inline-flex size-8 items-center justify-center rounded-lg text-[#77716A] transition-colors hover:bg-[#F8F5EF] hover:text-[#B08D57]"
-                  >
-                    <Eye size={17} />
-                  </Link>
+            {loading ? (
+              <tr>
+                <td colSpan="8" className="px-5 py-10 text-center text-sm text-[#77716A]">
+                  Loading recent orders...
                 </td>
               </tr>
-            ))}
+            ) : recentOrders.length === 0 ? (
+              <tr>
+                <td colSpan="8" className="px-5 py-10 text-center text-sm text-[#77716A]">
+                  No orders found.
+                </td>
+              </tr>
+            ) : (
+              recentOrders.map((order) => {
+                const status = order.orderStatus || "Pending";
+
+                return (
+                  <tr
+                    key={order._id}
+                    className="transition-colors hover:bg-[#FDFBF7]"
+                  >
+                    <td className="px-5 py-4 text-sm font-semibold text-[#B08D57]">
+                      {getOrderId(order._id)}
+                    </td>
+
+                    <td className="px-5 py-4">
+                      <p className="text-sm font-semibold text-[#25221F]">
+                        {order.customer?.name || "Customer"}
+                      </p>
+                      <p className="mt-1 text-xs text-[#A49D93]">
+                        {order.customer?.email || order.email || order.userId || "—"}
+                      </p>
+                    </td>
+
+                    <td className="px-5 py-4 text-sm text-[#55504A]">
+                      {getProductNames(order.items)}
+                    </td>
+
+                    <td className="px-5 py-4 text-sm text-[#77716A]">
+                      {formatDate(order.createdAt)}
+                    </td>
+
+                    <td className="px-5 py-4 text-sm font-semibold text-[#25221F]">
+                      {formatCurrency(order.total)}
+                    </td>
+
+                    <td className="px-5 py-4 text-sm text-[#77716A]">
+                      {order.paymentMethod || "—"}
+                    </td>
+
+                    <td className="px-5 py-4">
+                      <span
+                        className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+                          statusStyles[status] || "bg-gray-100 text-gray-700"
+                        }`}
+                      >
+                        {status}
+                      </span>
+                    </td>
+
+                    <td className="px-5 py-4 text-right">
+                      <Link
+                        href="/dashboard/admin/orders"
+                        aria-label={`View ${getOrderId(order._id)}`}
+                        className="inline-flex size-8 items-center justify-center rounded-lg text-[#77716A] transition-colors hover:bg-[#F8F5EF] hover:text-[#B08D57]"
+                      >
+                        <Eye size={17} />
+                      </Link>
+                    </td>
+                  </tr>
+                );
+              })
+            )}
           </tbody>
         </table>
       </div>

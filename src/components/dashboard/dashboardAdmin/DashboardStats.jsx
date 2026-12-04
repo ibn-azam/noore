@@ -10,38 +10,46 @@ import {
   TrendingUp,
 } from "lucide-react";
 
-const stats = [
-  {
-    title: "Total Revenue",
-    value: "৳ 0",
-    change: "+0%",
-    description: "Compared to last month",
-    icon: Wallet,
-  },
-  {
-    title: "Total Orders",
-    value: "0",
-    change: "+0%",
-    description: "Compared to last month",
-    icon: ShoppingBag,
-  },
-  {
-    title: "Total Products",
-    value: "0",
-    change: "+0%",
-    description: "Currently in your store",
-    icon: Package,
-  },
-  {
-    title: "Total Customers",
-    value: "0",
-    change: "+0%",
-    description: "Registered customers",
-    icon: Users,
-  },
-];
+function DashboardStats({ orders = [], loading = false }) {
+  // Exclude cancelled orders from revenue
+  const validOrders = orders.filter(
+    (order) => order.orderStatus !== "Cancelled"
+  );
 
-function DashboardStats() {
+  const totalRevenue = validOrders.reduce(
+    (total, order) => total + Number(order.total || 0),
+    0
+  );
+
+  const totalOrders = orders.length;
+
+  const stats = [
+    {
+      title: "Total Revenue",
+      value: `৳ ${totalRevenue.toLocaleString("en-BD")}`,
+      description: "Revenue excluding cancelled orders",
+      icon: Wallet,
+    },
+    {
+      title: "Total Orders",
+      value: totalOrders.toLocaleString("en-BD"),
+      description: "All customer orders",
+      icon: ShoppingBag,
+    },
+    {
+      title: "Total Products",
+      value: "—",
+      description: "Product data not connected yet",
+      icon: Package,
+    },
+    {
+      title: "Total Customers",
+      value: "—",
+      description: "Customer data not connected yet",
+      icon: Users,
+    },
+  ];
+
   return (
     <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {stats.map((stat) => {
@@ -59,7 +67,7 @@ function DashboardStats() {
                 </p>
 
                 <h3 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-[#25221F]">
-                  {stat.value}
+                  {loading ? "..." : stat.value}
                 </h3>
               </div>
 
@@ -71,7 +79,7 @@ function DashboardStats() {
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-[#EDF6EE] px-2.5 py-1 text-xs font-semibold text-[#39834A]">
                 <TrendingUp size={13} />
-                {stat.change}
+                Live
               </span>
 
               <span className="text-xs text-[#A49D93]">

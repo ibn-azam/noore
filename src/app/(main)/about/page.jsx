@@ -5,7 +5,7 @@ import { ArrowUpRight, Sparkles } from "@gravity-ui/icons";
 
 const About = () => {
   return (
-    <section id="about" className="scroll-mt-20 bg-white py-20 md:py-28">
+    <section className="scroll-mt-20 bg-white py-20 md:py-28">
       <div className="container-custom">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
 

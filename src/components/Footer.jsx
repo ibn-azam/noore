@@ -48,14 +48,6 @@ export default function Footer() {
               >
                 <LogoFacebook width={17} height={17} />
               </a>
-
-              <a
-                href="#contact"
-                aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition-all hover:border-accent hover:bg-accent"
-              >
-                <Camera width={17} height={17} />
-              </a>
             </div>
           </div>
 
@@ -91,7 +83,7 @@ export default function Footer() {
             </p>
 
             <Link
-              href="#contact"
+              href="/contact"
               className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-white"
             >
               Contact Us
@@ -116,7 +108,7 @@ export default function Footer() {
           </p>
 
           <Link
-            href="/#home"
+            href="/"
             aria-label="Back to top"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition-all hover:border-accent hover:bg-accent"
           >
