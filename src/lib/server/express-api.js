@@ -2,11 +2,13 @@ import { auth } from "@/lib/auth";
 
 export async function expressApi(request, endpoint) {
   try {
-    const result = await auth.api.getToken({
-      headers: request.headers,
-    });
+    const tokenResult = await auth.api
+      .getToken({
+        headers: request.headers,
+      })
+      .catch(() => null);
 
-    const token = result?.token;
+    const token = tokenResult?.token;
 
     if (!token) {
       return Response.json(
@@ -28,8 +30,12 @@ export async function expressApi(request, endpoint) {
     let body;
 
     if (request.method !== "GET" && request.method !== "HEAD") {
-      headers["Content-Type"] = "application/json";
-      body = await request.text();
+      const rawBody = await request.text();
+
+      if (rawBody !== "") {
+        headers["Content-Type"] = "application/json";
+        body = rawBody;
+      }
     }
 
     const response = await fetch(`${API_URL}${endpoint}`, {
@@ -52,7 +58,10 @@ export async function expressApi(request, endpoint) {
     console.error("Express API Error:", error);
 
     return Response.json(
-      { success: false, message: error.message || "Something went wrong." },
+      {
+        success: false,
+        message: error.message || "Something went wrong.",
+      },
       { status: 500 }
     );
   }

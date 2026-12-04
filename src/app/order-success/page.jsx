@@ -1,20 +1,39 @@
-
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Check } from "lucide-react";
 
 const WHATSAPP_NUMBER = "8801753071140";
 
+function num(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : 0;
+}
+
 const formatPrice = (price) =>
   new Intl.NumberFormat("en-BD", {
     style: "currency",
     currency: "BDT",
     maximumFractionDigits: 0,
-  }).format(Number(price));
+  }).format(num(price));
 
 export default function OrderSuccessPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-[#F8F5EF] px-5 py-16 text-sm text-[#77716A]">
+          Loading...
+        </main>
+      }
+    >
+      <OrderSuccessContent />
+    </Suspense>
+  );
+}
+
+function OrderSuccessContent() {
   const searchParams = useSearchParams();
 
   const orderNumber = searchParams.get("orderNumber");
@@ -45,7 +64,7 @@ Please confirm my order. Thank you!`;
           NOORE COLLECTION
         </p>
 
-        <h1 className="mt-4 font-serif text-4xl text-[#25221F] md:text-5xl">
+        <h1 className="mt-4 font-serif text-4xl font-medium text-[#25221F] md:text-5xl">
           Thank You!
         </h1>
 

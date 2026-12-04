@@ -57,7 +57,7 @@ export default function CartPage() {
     total
   )}\nPlease share the next steps.`;
 
-  const checkoutUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  const checkoutUrl = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(
     checkoutMessage
   )}`;
 

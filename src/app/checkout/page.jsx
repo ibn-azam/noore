@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/components/CartProvider";
 import { toast } from "sonner";
 import Image from "next/image";
+import { authClient } from "@/lib/auth-client";
 
 
 const formatPrice = (price) =>
@@ -13,14 +14,28 @@ const formatPrice = (price) =>
     style: "currency",
     currency: "BDT",
     maximumFractionDigits: 0,
-  }).format(price);
+  }).format(num(price));
+
+function num(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function qty(value) {
+  const n = Math.floor(Number(value));
+  return Number.isFinite(n) && n >= 1 ? n : 1;
+}
+
+function itemKey(item, index) {
+  return item?._id ?? item?.id ?? item?.name ?? index;
+}
 
 const inputStyle =
   "w-full rounded-md border border-[#E8E1D6] bg-white px-4 py-3 text-sm text-[#25221F] outline-none transition placeholder:text-[#A49D93] focus:border-[#B08D57]";
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { items = [], loading , fetchCart} = useCart();
+  const { items = [], loading, fetchCart, clearCart } = useCart();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -38,7 +53,7 @@ export default function CheckoutPage() {
   });
 
   const subtotal = items.reduce(
-    (total, item) => total + Number(item.price) * item.quantity,
+    (total, item) => total + num(item.price) * qty(item.quantity),
     0
   );
 
@@ -71,39 +86,55 @@ export default function CheckoutPage() {
     try {
       setIsSubmitting(true);
 
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/order`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        credentials: "include",
-        body: JSON.stringify({
-          customer,
-          shippingAddress,
-        }),
+      const result = await authClient.token().catch(() => null);
+      const token = result?.data?.token || result?.token;
+
+      if (!token) {
+        throw new Error(
+          "Authentication token not found. Please log in again."
+        );
+      }
+
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/order`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            customer,
+            shippingAddress,
+          }),
+        }
+      );
+
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok || !data?.success) {
+        throw new Error(
+          data?.message || "Failed to place your order."
+        );
+      }
+
+      // Refresh cart from MongoDB
+      await fetchCart();
+
+      clearCart();
+
+      toast.success("Your order has been placed successfully!");
+
+      const params = new URLSearchParams({
+        orderNumber: data?.orderNumber ?? "",
+        total: String(data?.total ?? total),
       });
-
-      const data = await response.json();
-
-     if (!response.ok || !data.success) {
-       throw new Error(data.message || "Failed to place your order.");
-     }
-
-     // Refresh cart from MongoDB
-     await fetchCart();
-
-     toast.success("Your order has been placed successfully!");
-
-     const params = new URLSearchParams({
-       orderNumber: data.orderNumber,
-       total: String(data.total),
-     });
-
 
       router.push(`/order-success?${params.toString()}`);
     } catch (error) {
       console.error("Order submission error:", error);
-      toast.error(error.message || "Something went wrong.");
+      toast.error(error?.message || "Something went wrong.");
     } finally {
       setIsSubmitting(false);
     }
@@ -347,9 +378,9 @@ export default function CheckoutPage() {
             </h2>
 
             <div className="mt-7 space-y-5">
-              {items.map((item) => (
+              {items.map((item, index) => (
                 <div
-                  key={item._id}
+                  key={itemKey(item, index)}
                   className="flex gap-4"
                 >
                   <div className="size-20 shrink-0 overflow-hidden bg-[#F8F5EF]">
@@ -374,12 +405,12 @@ export default function CheckoutPage() {
                     </p>
 
                     <p className="mt-2 text-xs text-[#77716A]">
-                      Qty: {item.quantity}
+                      Qty: {qty(item.quantity)}
                     </p>
                   </div>
 
                   <p className="whitespace-nowrap text-sm text-[#25221F]">
-                    {formatPrice(item.price * item.quantity)}
+                    {formatPrice(num(item.price) * qty(item.quantity))}
                   </p>
                 </div>
               ))}

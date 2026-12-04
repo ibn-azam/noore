@@ -24,13 +24,19 @@ export default function CollectionsClient({ perfumes = [] }) {
   const { addToCart, cartCount } = useCart();
 
   // Add product to cart
-    const handleAddToCart = async (product) => {
-    const result = await addToCart(product._id);
+  const handleAddToCart = async (product) => {
+    try {
+      const productId = product?._id ?? product?.id;
 
-    if (result.success) {
-      toast.success("Added to cart");
-    } else {
-      toast.error(result.message || "Failed to add to cart.");
+      const result = await addToCart(productId);
+
+      if (result.success) {
+        toast.success("Added to cart");
+      } else {
+        toast.error(result.message || "Failed to add to cart.");
+      }
+    } catch (error) {
+      toast.error(error?.message || "Failed to add to cart.");
     }
   };
 

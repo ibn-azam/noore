@@ -1,7 +1,6 @@
 
 "use client";
 
-import { authClient } from "@/lib/auth-client";
 import {
   createContext,
   useCallback,
@@ -22,8 +21,37 @@ function toNumber(value, fallback = 0) {
 }
 
 function isValidQuantity(value) {
+  if (typeof value === "boolean") {
+    return false;
+  }
+
+  if (typeof value !== "number" && typeof value !== "string") {
+    return false;
+  }
+
   const n = Number(value);
-  return Number.isInteger(n) && n >= 1;
+
+  return Number.isSafeInteger(n) && n >= 1;
+}
+
+function hasProductId(value) {
+  if (value === undefined || value === null) {
+    return false;
+  }
+
+  if (typeof value === "boolean") {
+    return false;
+  }
+
+  if (typeof value === "number") {
+    return Number.isFinite(value);
+  }
+
+  if (typeof value === "string") {
+    return value.trim() !== "";
+  }
+
+  return true;
 }
 
 async function readJson(response) {
@@ -135,20 +163,24 @@ export function CartProvider({ children }) {
   const addToCart = useCallback(
     (productId) =>
       runMutation(async () => {
-        if (!productId) {
+        setError(null);
+
+        if (!hasProductId(productId)) {
+          const message = "Missing product id.";
+
+          setError(message);
+
           return {
             success: false,
-            message: "Missing product id.",
+            message,
           };
         }
-        const {data:tokenData} = await authClient.token()
 
         try {
           const response = await fetch("/api/cart", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              authorization:`Bearer ${tokenData?.token}`
             },
             credentials: "include",
             body: JSON.stringify({ productId }),
@@ -156,24 +188,32 @@ export function CartProvider({ children }) {
 
           const result = await readJson(response);
 
-          if (!response.ok) {
+          if (!response.ok || result?.success === false) {
             throw new Error(
               result?.message || "Failed to add product."
             );
           }
 
-          await fetchCart();
+          const refreshed = await fetchCart();
 
           return {
-            success: true,
+            success: refreshed?.success ?? true,
             message: result?.message,
           };
         } catch (err) {
-          setError(err.message);
+          const message =
+            (err instanceof Error
+              ? err.message
+              : err
+                ? String(err)
+                : "") || "Failed to add product.";
+
+          await fetchCart();
+          setError(message);
 
           return {
             success: false,
-            message: err.message,
+            message,
           };
         }
       }),
@@ -184,12 +224,20 @@ export function CartProvider({ children }) {
   const updateQuantity = useCallback(
     (productId, quantity) =>
       runMutation(async () => {
-        if (!productId || !isValidQuantity(quantity)) {
+        setError(null);
+
+        if (!hasProductId(productId) || !isValidQuantity(quantity)) {
+          const message = "Invalid product or quantity.";
+
+          setError(message);
+
           return {
             success: false,
-            message: "Invalid product or quantity.",
+            message,
           };
         }
+
+        const qty = Number(quantity);
 
         try {
           const response = await fetch(
@@ -201,31 +249,39 @@ export function CartProvider({ children }) {
               },
               credentials: "include",
               body: JSON.stringify({
-                quantity: Number(quantity),
+                quantity: qty,
               }),
             }
           );
 
           const result = await readJson(response);
 
-          if (!response.ok) {
+          if (!response.ok || result?.success === false) {
             throw new Error(
               result?.message || "Failed to update quantity."
             );
           }
 
-          await fetchCart();
+          const refreshed = await fetchCart();
 
           return {
-            success: true,
+            success: refreshed?.success ?? true,
             message: result?.message,
           };
         } catch (err) {
-          setError(err.message);
+          const message =
+            (err instanceof Error
+              ? err.message
+              : err
+                ? String(err)
+                : "") || "Failed to update quantity.";
+
+          await fetchCart();
+          setError(message);
 
           return {
             success: false,
-            message: err.message,
+            message,
           };
         }
       }),
@@ -236,10 +292,16 @@ export function CartProvider({ children }) {
   const removeFromCart = useCallback(
     (productId) =>
       runMutation(async () => {
-        if (!productId) {
+        setError(null);
+
+        if (!hasProductId(productId)) {
+          const message = "Missing product id.";
+
+          setError(message);
+
           return {
             success: false,
-            message: "Missing product id.",
+            message,
           };
         }
 
@@ -254,24 +316,32 @@ export function CartProvider({ children }) {
 
           const result = await readJson(response);
 
-          if (!response.ok) {
+          if (!response.ok || result?.success === false) {
             throw new Error(
               result?.message || "Failed to remove product."
             );
           }
 
-          await fetchCart();
+          const refreshed = await fetchCart();
 
           return {
-            success: true,
+            success: refreshed?.success ?? true,
             message: result?.message,
           };
         } catch (err) {
-          setError(err.message);
+          const message =
+            (err instanceof Error
+              ? err.message
+              : err
+                ? String(err)
+                : "") || "Failed to remove product.";
+
+          await fetchCart();
+          setError(message);
 
           return {
             success: false,
-            message: err.message,
+            message,
           };
         }
       }),
@@ -295,7 +365,8 @@ export function CartProvider({ children }) {
   const cartTotal = cart.reduce(
     (total, item) =>
       total +
-      toNumber(item?.price) * toNumber(item?.quantity),
+      toNumber(item?.price) *
+        Math.max(0, toNumber(item?.quantity)),
     0
   );
 

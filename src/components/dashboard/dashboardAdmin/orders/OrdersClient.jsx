@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import Image from "next/image";
+import { authClient } from "@/lib/auth-client";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -288,6 +289,8 @@ export default function OrdersClient({ initialOrders, error }) {
 
   // Update order status
   const handleStatusChange = async (orderId, newStatus) => {
+    const result = await authClient.token();
+    const token = result?.data?.token || result?.token;
     try {
       setUpdatingOrderId(orderId);
 
@@ -295,6 +298,7 @@ export default function OrdersClient({ initialOrders, error }) {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
         credentials: "include",
         body: JSON.stringify({
@@ -423,7 +427,7 @@ export default function OrdersClient({ initialOrders, error }) {
 
           {/* Table */}
           {filteredOrders.length === 0 ? (
-            <div className="flex flex-col items-center justify-center px-5 py-16 text-center">
+            <div className="flex flex-col items-center justify-center  py-16 text-center">
               <ShoppingBag size={36} className="text-[#B08D57]" />
 
               <h3 className="mt-4 font-semibold text-[#25221F]">
@@ -436,7 +440,7 @@ export default function OrdersClient({ initialOrders, error }) {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[1050px] text-left">
+              <table className="w-full min-w-200 text-left">
                 <thead className="bg-[#F8F5EF] text-xs uppercase tracking-wider text-[#77716A]">
                   <tr>
                     <th className="px-5 py-4 font-medium">Order</th>
