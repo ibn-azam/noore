@@ -1,40 +1,23 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
-const recentOrders = [
-  {
-    id: "NOR-10245",
-    product: "Oud Royale",
-    image: "https://i.ibb.co.com/your-image.jpg",
-    date: "Nov 24, 2026",
-    amount: 4500,
-    status: "Delivered",
-  },
-  {
-    id: "NOR-10244",
-    product: "Velvet Rose",
-    image: "https://i.ibb.co.com/your-image.jpg",
-    date: "Nov 22, 2026",
-    amount: 3200,
-    status: "Processing",
-  },
-  {
-    id: "NOR-10243",
-    product: "Amber Essence",
-    image: "https://i.ibb.co.com/your-image.jpg",
-    date: "Nov 20, 2026",
-    amount: 2800,
-    status: "Pending",
-  },
-];
-
-function UserRecentOrders() {
+function UserRecentOrders({ orders = [], loading = false }) {
   const statusStyles = {
     Delivered: "bg-green-50 text-green-700",
     Processing: "bg-blue-50 text-blue-700",
     Pending: "bg-amber-50 text-amber-700",
+    Confirmed: "bg-purple-50 text-purple-700",
+    Shipped: "bg-indigo-50 text-indigo-700",
     Cancelled: "bg-red-50 text-red-700",
   };
+
+  const recentOrders = [...orders]
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    )
+    .slice(0, 3);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-[#E8E1D6] bg-white">
@@ -50,7 +33,7 @@ function UserRecentOrders() {
         </div>
 
         <Link
-          href="/dashboard/customer/orders"
+          href="/dashboard/user/orders"
           className="text-sm font-semibold text-[#B08D57] transition-colors hover:text-[#25221F]"
         >
           View All Orders →
@@ -59,43 +42,87 @@ function UserRecentOrders() {
 
       {/* Orders */}
       <div className="divide-y divide-[#E8E1D6]">
-        {recentOrders.map((order) => (
-          <div
-            key={order.id}
-            className="flex flex-col gap-4 p-5 transition-colors hover:bg-[#FDFBF7] sm:flex-row sm:items-center sm:justify-between"
-          >
-            <div className="flex items-center gap-4">
-              <img
-                src={order.image}
-                alt={order.product}
-                className="h-16 w-16 rounded-xl border border-[#E8E1D6] bg-[#F8F5EF] object-cover"
-              />
-
-              <div>
-                <h3 className="font-medium text-[#25221F]">{order.product}</h3>
-                <p className="mt-1 text-xs text-[#77716A]">Order #{order.id}</p>
-                <p className="mt-1 text-xs text-[#99918A]">{order.date}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between gap-4 sm:justify-end">
-              <p className="font-semibold text-[#25221F]">
-                ৳{order.amount.toLocaleString("en-BD")}
-              </p>
-
-              <span
-                className={`rounded-full px-3 py-1.5 text-xs font-medium ${
-                  statusStyles[order.status] || "bg-gray-100 text-gray-600"
-                }`}
-              >
-                {order.status}
-              </span>
-            </div>
+        {loading ? (
+          <div className="p-8 text-center text-sm text-[#77716A]">
+            Loading your recent orders...
           </div>
-        ))}
-      </div>
+        ) : recentOrders.length === 0 ? (
+          <div className="p-10 text-center">
+            <h3 className="font-heading text-xl font-semibold text-[#25221F]">
+              No orders yet
+            </h3>
+            <p className="mt-2 text-sm text-[#77716A]">
+              Your recent purchases will appear here.
+            </p>
+            <Link
+              href="/collections"
+              className="mt-4 inline-block text-sm font-semibold text-[#B08D57] hover:text-[#25221F]"
+            >
+              Explore Collection →
+            </Link>
+          </div>
+        ) : (
+          recentOrders.map((order) => {
+            const firstProduct = order.items?.[0];
 
-      {/* {TODO:Empty state can be added when connecting the API */}
+            return (
+              <div
+                key={order._id}
+                className="flex flex-col gap-4 p-5 transition-colors hover:bg-[#FDFBF7] sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="flex items-center gap-4">
+                  <Image
+                    width={50}
+                    height={50}
+                    src={
+                      firstProduct?.image ||
+                      firstProduct?.imageUrl ||
+                      "/placeholder.png"
+                    }
+                    alt={firstProduct?.name || "Perfume"}
+                    className="h-16 w-16 rounded-xl border border-[#E8E1D6] bg-[#F8F5EF] object-cover"
+                  />
+
+                  <div>
+                    <h3 className="font-medium text-[#25221F]">
+                      {firstProduct?.name || "Order"}
+                      {order.items?.length > 1 &&
+                        ` + ${order.items.length - 1} more`}
+                    </h3>
+
+                    <p className="mt-1 text-xs text-[#77716A]">
+                      Order #{order._id.slice(-8).toUpperCase()}
+                    </p>
+
+                    <p className="mt-1 text-xs text-[#99918A]">
+                      {new Date(order.createdAt).toLocaleDateString("en-BD", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-4 sm:justify-end">
+                  <p className="font-semibold text-[#25221F]">
+                    ৳{Number(order.total || 0).toLocaleString("en-BD")}
+                  </p>
+
+                  <span
+                    className={`rounded-full px-3 py-1.5 text-xs font-medium ${
+                      statusStyles[order.orderStatus] ||
+                      "bg-gray-100 text-gray-600"
+                    }`}
+                  >
+                    {order.orderStatus}
+                  </span>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
     </div>
   );
 }
