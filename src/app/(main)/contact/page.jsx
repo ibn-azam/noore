@@ -61,21 +61,27 @@ Please share more details. Thank you!
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#F8F5EF] py-5 md:py-10"
+      className="relative scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#F8F5EF_0%,#FFFFFF_100%)] py-20 md:py-28"
     >
       {/* Decorative Background */}
-      <div className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-[#B08D57]/5 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-[#B08D57]/5 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-[#B08D57]/15 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-[#B08D57]/15 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#B08D57]/50 to-transparent" />
+      <span aria-hidden="true" className="pointer-events-none absolute -left-6 bottom-6 select-none font-[var(--font-heading)] text-[10rem] font-semibold italic leading-none text-[#B08D57]/5 md:text-[14rem]">
+        Noore
+      </span>
 
       <div className="container-custom relative z-10">
         {/* Heading */}
         <div className="mx-auto mb-14 max-w-2xl text-center md:mb-16">
           <div className="mb-5 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-[#B08D57]" />
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#B08D57]">
-              We&apos;d Love to Hear From You
+            <span className="inline-flex items-center gap-3 rounded-full border border-[#B08D57]/30 bg-white/80 px-4 py-2 shadow-sm">
+              <span className="h-px w-8 bg-[#B08D57]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#B08D57]">
+                We&apos;d Love to Hear From You
+              </span>
+              <span className="h-px w-8 bg-[#B08D57]" />
             </span>
-            <span className="h-px w-8 bg-[#B08D57]" />
           </div>
 
           <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-tight text-[#25221F] sm:text-5xl md:text-6xl">
@@ -92,15 +98,16 @@ Please share more details. Thank you!
         </div>
 
         {/* Contact Layout */}
-        <div className="grid overflow-hidden rounded-2xl border border-[#E8E1D6] bg-white shadow-[0_20px_60px_rgba(37,34,31,0.04)] lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="grid overflow-hidden rounded-[24px] border border-[#E8E1D6] bg-white shadow-[0_30px_70px_rgba(37,34,31,0.10)] ring-1 ring-[#E8E1D6]/60 lg:grid-cols-[0.85fr_1.15fr]">
 
           {/* Left Side */}
-          <div className="relative flex flex-col justify-between overflow-hidden bg-[#25221F] p-8 text-white sm:p-10 lg:p-12">
-            <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full border border-[#B08D57]/20" />
-            <div className="pointer-events-none absolute -bottom-16 -right-16 h-56 w-56 rounded-full border border-[#B08D57]/20" />
+          <div className="relative flex flex-col justify-between overflow-hidden bg-[linear-gradient(160deg,#25221F_0%,#171512_100%)] p-8 text-white sm:p-10 lg:p-12">
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full border border-[#B08D57]/20" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 -right-16 h-56 w-56 rounded-full border border-[#B08D57]/20" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-16 top-0 h-56 w-56 rounded-full bg-[#B08D57]/15 blur-3xl" />
 
             <div className="relative z-10">
-              <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-full border border-[#B08D57]/40 bg-[#B08D57]/10 text-[#D9BE91]">
+              <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#B08D57] to-[#8D7045] text-white shadow-lg shadow-[#B08D57]/30">
                 <Sparkles width={25} height={25} />
               </div>
 
@@ -119,7 +126,7 @@ Please share more details. Thank you!
               {/* WhatsApp Contact */}
               <div className="mt-10 border-t border-white/10 pt-7">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#B08D57]/15 text-[#D9BE91]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#B08D57]/15 text-[#D9BE91] ring-1 ring-[#B08D57]/30">
                     <Comment width={20} height={20} />
                   </div>
 
@@ -137,7 +144,7 @@ Please share more details. Thank you!
                   href={quickWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-3 bg-[#B08D57] px-5 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#987546]"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#B08D57] px-5 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-lg shadow-[#B08D57]/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#987546] hover:shadow-xl hover:shadow-[#B08D57]/30"
                 >
                   <Comment width={17} height={17} />
                   Chat With Noore
@@ -158,7 +165,7 @@ Please share more details. Thank you!
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Visit Noore on Facebook"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-[#B08D57] hover:bg-[#B08D57] hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B08D57] hover:bg-[#B08D57] hover:text-white hover:shadow-lg hover:shadow-[#B08D57]/30"
                 >
                   <LogoFacebook width={17} height={17} />
                 </Link>
@@ -168,7 +175,7 @@ Please share more details. Thank you!
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Visit Noore on Instagram"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-[#B08D57] hover:bg-[#B08D57] hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B08D57] hover:bg-[#B08D57] hover:text-white hover:shadow-lg hover:shadow-[#B08D57]/30"
                 >
                   <Envelope width={17} height={17} />
                 </Link>
@@ -177,13 +184,16 @@ Please share more details. Thank you!
           </div>
 
           {/* Right Side: WhatsApp Form */}
-          <div className="p-7 sm:p-10 lg:p-12">
+          <div className="bg-[linear-gradient(180deg,#FFFFFF_0%,#F8F5EF_100%)] p-7 sm:p-10 lg:p-12">
             <div className="mb-8">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]">
-                Place an Enquiry
+              <span className="inline-flex items-center gap-3 rounded-full border border-[#B08D57]/30 bg-[#F8F5EF] px-4 py-2 shadow-sm">
+                <span className="h-px w-8 bg-[#B08D57]" />
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]">
+                  Place an Enquiry
+                </span>
               </span>
 
-              <h3 className="mt-3 font-[var(--font-heading)] text-3xl font-medium text-[#25221F] sm:text-4xl">
+              <h3 className="mt-4 font-[var(--font-heading)] text-3xl font-medium text-[#25221F] sm:text-4xl">
                 How Can We Help?
               </h3>
 
@@ -198,7 +208,7 @@ Please share more details. Thank you!
               <div>
                 <label
                   htmlFor="customer-name"
-                  className="mb-2 block text-xs font-semibold text-[#37312B]"
+                  className="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-[#37312B]"
                 >
                   Your Name
                 </label>
@@ -209,7 +219,7 @@ Please share more details. Thank you!
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                   placeholder="Enter your name"
-                  className="w-full border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] outline-none transition-all placeholder:text-[#A49D93] focus:border-[#B08D57] focus:bg-white"
+                  className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-5 py-4 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
                 />
               </div>
 
@@ -217,7 +227,7 @@ Please share more details. Thank you!
               <div>
                 <label
                   htmlFor="product"
-                  className="mb-2 block text-xs font-semibold text-[#37312B]"
+                  className="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-[#37312B]"
                 >
                   Interested In
                 </label>
@@ -226,7 +236,7 @@ Please share more details. Thank you!
                   id="product"
                   value={product}
                   onChange={(event) => setProduct(event.target.value)}
-                  className="w-full appearance-none border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] outline-none transition-all focus:border-[#B08D57] focus:bg-white"
+                  className="w-full appearance-none rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-5 py-4 text-sm text-[#25221F] shadow-inner outline-none transition-all hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
                 >
                   {products.map((item) => (
                     <option key={item} value={item}>
@@ -240,7 +250,7 @@ Please share more details. Thank you!
               <div>
                 <label
                   htmlFor="message"
-                  className="mb-2 block text-xs font-semibold text-[#37312B]"
+                  className="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-[#37312B]"
                 >
                   Your Message
                 </label>
@@ -252,14 +262,14 @@ Please share more details. Thank you!
                   value={message}
                   onChange={(event) => setMessage(event.target.value)}
                   placeholder="Tell us what fragrance you're looking for..."
-                  className="w-full resize-none border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm leading-7 text-[#25221F] outline-none transition-all placeholder:text-[#A49D93] focus:border-[#B08D57] focus:bg-white"
+                  className="w-full resize-none rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-5 py-4 text-sm leading-7 text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
                 />
               </div>
 
               {/* Submit */}
               <button
                 type="submit"
-                className="group flex w-full items-center justify-center gap-3 bg-[#25221F] px-6 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:bg-[#B08D57]"
+                className="group flex w-full items-center justify-center gap-3 rounded-full bg-[#25221F] px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-xl shadow-[#25221F]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B08D57] hover:shadow-[#B08D57]/30"
               >
                 Send Enquiry on WhatsApp
                 <ArrowRight
@@ -279,6 +289,7 @@ Please share more details. Thank you!
 
         {/* Bottom Message */}
         <div className="mt-12 text-center">
+          <span aria-hidden="true" className="mx-auto mb-5 block h-px w-16 bg-gradient-to-r from-transparent via-[#B08D57] to-transparent" />
           <p className="font-[var(--font-heading)] text-2xl italic text-[#77716A] md:text-3xl">
             We&apos;re just a message away.
           </p>
