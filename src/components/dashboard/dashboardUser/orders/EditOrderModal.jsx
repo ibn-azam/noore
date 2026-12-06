@@ -5,9 +5,10 @@ import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { MapPin, X } from "lucide-react";
+import { motion } from "motion/react";
 
 const inputStyle =
-  "w-full rounded-md border border-[#E8E1D6] bg-white px-4 py-3 text-sm text-[#25221F] outline-none transition placeholder:text-[#A49D93] focus:border-[#B08D57]";
+  "w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15";
 
 const emptyShippingAddress = {
   address: "",
@@ -147,19 +148,25 @@ function EditOrderForm({ order, onOpenChange, onUpdated }) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.25 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#25221F]/50 p-4 backdrop-blur-sm"
       onClick={handleClose}
     >
-      <div
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-xl"
+      <motion.div
+        initial={{ opacity: 0, y: 16, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[24px] bg-white shadow-[0_30px_70px_rgba(37,34,31,0.25)] ring-1 ring-black/5"
         onClick={(e) => e.stopPropagation()}
       >
         <form onSubmit={handleSubmit}>
           {/* Modal Header */}
           <div className="sticky top-0 flex items-center justify-between border-b border-[#E8E1D6] bg-white p-5">
             <div>
-              <h2 className="text-xl font-semibold text-[#25221F]">
+              <h2 className="font-[var(--font-heading)] text-2xl font-semibold text-[#25221F]">
                 Edit Order
               </h2>
               <p className="mt-1 text-sm text-[#77716A]">
@@ -172,7 +179,7 @@ function EditOrderForm({ order, onOpenChange, onUpdated }) {
               onClick={handleClose}
               disabled={saving}
               aria-label="Close"
-              className="rounded-full bg-[#F8F5EF] p-2 text-[#25221F] transition hover:bg-[#E8E1D6] disabled:opacity-50"
+              className="rounded-full bg-[#F8F5EF] p-2 text-[#25221F] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B08D57] hover:text-white disabled:opacity-50"
             >
               <X size={20} />
             </button>
@@ -180,14 +187,14 @@ function EditOrderForm({ order, onOpenChange, onUpdated }) {
 
           <div className="space-y-6 p-5">
             {/* Customer Information */}
-            <div className="rounded-xl border border-[#E8E1D6] p-5">
+            <div className="rounded-2xl border border-[#E8E1D6] bg-[#FDFBF7] p-5 shadow-sm">
               <h3 className="mb-4 font-semibold text-[#25221F]">
                 Customer Information
               </h3>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-xs text-[#77716A]">
+                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#77716A]">
                     Customer Name *
                   </label>
 
@@ -202,7 +209,7 @@ function EditOrderForm({ order, onOpenChange, onUpdated }) {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-xs text-[#77716A]">
+                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#77716A]">
                     Phone Number *
                   </label>
 
@@ -219,7 +226,7 @@ function EditOrderForm({ order, onOpenChange, onUpdated }) {
             </div>
 
             {/* Shipping Address */}
-            <div className="rounded-xl border border-[#E8E1D6] p-5">
+            <div className="rounded-2xl border border-[#E8E1D6] bg-[#FDFBF7] p-5 shadow-sm">
               <h3 className="mb-4 flex items-center gap-2 font-semibold text-[#25221F]">
                 <MapPin size={18} className="text-[#B08D57]" />
                 Shipping Address
@@ -227,7 +234,7 @@ function EditOrderForm({ order, onOpenChange, onUpdated }) {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="mb-2 block text-xs text-[#77716A]">
+                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#77716A]">
                     Full Address *
                   </label>
 
@@ -244,7 +251,7 @@ function EditOrderForm({ order, onOpenChange, onUpdated }) {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="mb-2 block text-xs text-[#77716A]">
+                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#77716A]">
                     Area / Neighborhood
                   </label>
 
@@ -260,7 +267,7 @@ function EditOrderForm({ order, onOpenChange, onUpdated }) {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-xs text-[#77716A]">
+                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#77716A]">
                     City *
                   </label>
 
@@ -277,7 +284,7 @@ function EditOrderForm({ order, onOpenChange, onUpdated }) {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-xs text-[#77716A]">
+                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#77716A]">
                     Postal Code
                   </label>
 
@@ -301,7 +308,7 @@ function EditOrderForm({ order, onOpenChange, onUpdated }) {
               type="button"
               onClick={handleClose}
               disabled={saving}
-              className="w-full rounded-xl border border-[#E8E1D6] bg-white px-5 py-3 text-sm font-medium text-[#25221F] transition hover:bg-[#F8F5EF] disabled:opacity-50 sm:w-auto"
+              className="w-full rounded-full border border-[#25221F]/20 bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-[#25221F] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#25221F] hover:bg-[#25221F] hover:text-white disabled:opacity-50 sm:w-auto"
             >
               Cancel
             </button>
@@ -309,13 +316,13 @@ function EditOrderForm({ order, onOpenChange, onUpdated }) {
             <button
               type="submit"
               disabled={saving}
-              className="w-full rounded-xl bg-[#25221F] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#B08D57] disabled:opacity-50 sm:w-auto"
+              className="w-full rounded-full bg-[#25221F] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-white shadow-xl shadow-[#25221F]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B08D57] hover:shadow-[#B08D57]/30 disabled:opacity-50 sm:w-auto"
             >
               {saving ? "Saving..." : "Save Changes"}
             </button>
           </div>
         </form>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

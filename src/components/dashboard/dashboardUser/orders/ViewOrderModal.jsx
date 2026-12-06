@@ -2,6 +2,7 @@
 
 import { MapPin, Package, Phone, Mail, X } from "lucide-react";
 import Image from "next/image";
+import { motion } from "motion/react";
 
 const statusStyles = {
   Pending: "bg-amber-50 text-amber-700 border-amber-200",
@@ -36,18 +37,24 @@ export default function ViewOrderModal({ order, isOpen, onOpenChange }) {
   const shippingAddress = order.shippingAddress;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.25 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#25221F]/50 p-4 backdrop-blur-sm"
       onClick={handleClose}
     >
-      <div
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-xl"
+      <motion.div
+        initial={{ opacity: 0, y: 16, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[24px] bg-white shadow-[0_30px_70px_rgba(37,34,31,0.25)] ring-1 ring-black/5"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
         <div className="sticky top-0 flex items-center justify-between border-b border-[#E8E1D6] bg-white p-5">
           <div>
-            <h2 className="text-xl font-semibold text-[#25221F]">
+            <h2 className="font-[var(--font-heading)] text-2xl font-semibold text-[#25221F]">
               Order Details
             </h2>
             <p className="mt-1 text-sm text-[#77716A]">{orderNumber}</p>
@@ -57,7 +64,7 @@ export default function ViewOrderModal({ order, isOpen, onOpenChange }) {
             type="button"
             onClick={handleClose}
             aria-label="Close"
-            className="rounded-full bg-[#F8F5EF] p-2 text-[#25221F] transition hover:bg-[#E8E1D6]"
+            className="rounded-full bg-[#F8F5EF] p-2 text-[#25221F] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B08D57] hover:text-white"
           >
             <X size={20} />
           </button>
@@ -84,7 +91,7 @@ export default function ViewOrderModal({ order, isOpen, onOpenChange }) {
           </div>
 
           {/* Customer Information */}
-          <div className="rounded-xl border border-[#E8E1D6] p-5">
+          <div className="rounded-2xl border border-[#E8E1D6] bg-[#FDFBF7] p-5 shadow-sm">
             <h3 className="mb-4 font-semibold text-[#25221F]">
               Customer Information
             </h3>
@@ -116,7 +123,7 @@ export default function ViewOrderModal({ order, isOpen, onOpenChange }) {
           </div>
 
           {/* Shipping Address */}
-          <div className="rounded-xl border border-[#E8E1D6] p-5">
+          <div className="rounded-2xl border border-[#E8E1D6] bg-[#FDFBF7] p-5 shadow-sm">
             <h3 className="mb-3 flex items-center gap-2 font-semibold text-[#25221F]">
               <MapPin size={18} className="text-[#B08D57]" />
               Shipping Address
@@ -155,7 +162,7 @@ export default function ViewOrderModal({ order, isOpen, onOpenChange }) {
                 return (
                   <div
                     key={`${item.productId ?? item._id ?? item.name}-${index}`}
-                    className="flex items-center gap-4 rounded-xl border border-[#E8E1D6] p-3"
+                    className="flex items-center gap-4 rounded-2xl border border-[#E8E1D6] bg-white p-3 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B08D57]/50 hover:shadow-md"
                   >
                     {item.image || item.imageUrl ? (
                       <Image
@@ -188,7 +195,7 @@ export default function ViewOrderModal({ order, isOpen, onOpenChange }) {
           </div>
 
           {/* Payment Summary */}
-          <div className="rounded-xl bg-[#F8F5EF] p-5">
+          <div className="rounded-2xl border border-[#E8E1D6] bg-[linear-gradient(180deg,#F8F5EF_0%,#FFFFFF_100%)] p-5 shadow-inner">
             <h3 className="mb-4 font-semibold text-[#25221F]">
               Payment Summary
             </h3>
@@ -206,7 +213,7 @@ export default function ViewOrderModal({ order, isOpen, onOpenChange }) {
 
               <div className="flex justify-between border-t border-[#E8E1D6] pt-3 text-base font-semibold text-[#25221F]">
                 <span>Total</span>
-                <span>{formatPrice(order.total)}</span>
+                <span className="font-[var(--font-heading)] text-xl font-semibold text-[#B08D57]">{formatPrice(order.total)}</span>
               </div>
 
               <div className="flex justify-between pt-2 text-[#77716A]">
@@ -226,12 +233,12 @@ export default function ViewOrderModal({ order, isOpen, onOpenChange }) {
           <button
             type="button"
             onClick={handleClose}
-            className="w-full rounded-xl bg-[#25221F] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#B08D57]"
+            className="w-full rounded-full bg-[#25221F] px-5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-white shadow-xl shadow-[#25221F]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B08D57] hover:shadow-[#B08D57]/30"
           >
             Close Details
           </button>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

@@ -13,6 +13,7 @@ import {
 } from "@gravity-ui/icons";
 import { useCart } from "@/components/CartProvider";
 import { toast } from "sonner";
+import Reveal from "@/components/motion/Reveal";
 
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
@@ -90,41 +91,57 @@ export default function CollectionsClient({ perfumes = [] }) {
   };
 
   return (
-    <div className="bg-[#F8F5EF]">
+    <div className="relative overflow-x-clip bg-[linear-gradient(180deg,#F8F5EF_0%,#FFFFFF_100%)]">
+      {/* Decorative Background */}
+      <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-[#B08D57]/15 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-40 h-[28rem] w-[28rem] rounded-full bg-[#D8C3A5]/25 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#B08D57]/50 to-transparent" />
+      <span aria-hidden="true" className="pointer-events-none absolute -right-6 top-6 select-none font-[var(--font-heading)] text-[10rem] font-semibold italic leading-none text-[#B08D57]/5 md:text-[14rem]">
+        Noore
+      </span>
 
       {/* Page Header */}
-      {/* <section className="border-b border-[#E8E1D6] px-5 pb-5 pt-5 text-center md:pb-10 md:pt-10">
+      <section className="relative z-10 px-5 pb-8 pt-14 text-center md:pb-12 md:pt-20">
         <div className="mx-auto max-w-3xl">
+          <Reveal delay={0.05}>
           <div className="mb-5 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-[#B08D57]" />
+            <span className="inline-flex items-center gap-3 rounded-full border border-[#B08D57]/30 bg-white/80 px-4 py-2 shadow-sm">
+              <span className="h-px w-8 bg-[#B08D57]" />
 
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#B08D57]">
-              Discover Noore
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#B08D57]">
+                Discover Noore
+              </span>
+
+              <span className="h-px w-8 bg-[#B08D57]" />
             </span>
-
-            <span className="h-px w-8 bg-[#B08D57]" />
           </div>
+          </Reveal>
 
+          <Reveal delay={0.12} y={28}>
           <h1 className="font-[var(--font-heading)] text-5xl font-medium leading-tight text-[#25221F] sm:text-6xl md:text-7xl">
             Our Fragrance
             <span className="block italic text-[#B08D57]">
               Collection.
             </span>
           </h1>
+          </Reveal>
 
+          <Reveal delay={0.2}>
           <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-[#77716A] md:text-base">
             Explore our collection of carefully selected fragrances.
             Find a scent that reflects your personality and makes
             every moment unforgettable.
           </p>
+          </Reveal>
         </div>
-      </section> */}
+      </section>
 
       {/* Collection Content */}
-      <section className="container-custom py-5 md:py-10">
+      <section className="container-custom relative z-10 py-10 md:py-14">
 
         {/* Search and Sorting */}
-        <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <Reveal>
+        <div className="mb-8 flex flex-col gap-5 rounded-[20px] border border-[#E8E1D6] bg-white/80 p-5 shadow-[0_10px_35px_rgba(37,34,31,0.05)] backdrop-blur lg:flex-row lg:items-center lg:justify-between">
 
           {/* Search */}
           <div className="relative w-full lg:max-w-md">
@@ -139,7 +156,7 @@ export default function CollectionsClient({ perfumes = [] }) {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search your favourite fragrance..."
-              className="w-full border border-[#E8E1D6] bg-white py-4 pl-12 pr-12 text-sm text-[#25221F] outline-none transition-colors placeholder:text-[#A49D93] focus:border-[#B08D57]"
+              className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 py-4 pl-12 pr-12 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
             />
 
             {search && (
@@ -147,7 +164,7 @@ export default function CollectionsClient({ perfumes = [] }) {
                 type="button"
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#77716A] hover:text-[#25221F]"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#77716A] transition-all hover:text-[#25221F]"
               >
                 <Xmark width={17} height={17} />
               </button>
@@ -169,7 +186,7 @@ export default function CollectionsClient({ perfumes = [] }) {
             <select
               value={sortBy}
               onChange={(event) => setSortBy(event.target.value)}
-              className="w-full border border-[#E8E1D6] bg-white px-4 py-3.5 text-sm text-[#25221F] outline-none focus:border-[#B08D57] sm:w-auto"
+              className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15 sm:w-auto"
             >
               <option value="featured">Featured</option>
               <option value="low-to-high">Price: Low to High</option>
@@ -178,6 +195,7 @@ export default function CollectionsClient({ perfumes = [] }) {
             </select>
           </div>
         </div>
+        </Reveal>
 
         {/* Category Filters */}
         <div className="mb-10 flex flex-wrap gap-3">
@@ -186,10 +204,10 @@ export default function CollectionsClient({ perfumes = [] }) {
               key={category}
               type="button"
               onClick={() => setSelectedCategory(category)}
-              className={`border px-5 py-2.5 text-xs font-semibold transition-all duration-300 ${
+              className={`rounded-full border px-5 py-2.5 text-xs font-semibold shadow-sm transition-all duration-300 hover:-translate-y-0.5 ${
                 selectedCategory === category
                   ? "border-[#25221F] bg-[#25221F] text-white"
-                  : "border-[#E8E1D6] bg-white text-[#77716A] hover:border-[#B08D57] hover:text-[#B08D57]"
+                  : "border-[#E8E1D6] bg-white/80 text-[#77716A] backdrop-blur hover:border-[#B08D57] hover:text-[#B08D57]"
               }`}
             >
               {category}
@@ -211,7 +229,7 @@ export default function CollectionsClient({ perfumes = [] }) {
             <button
               type="button"
               onClick={handleClearFilters}
-              className="text-xs font-semibold text-[#B08D57] hover:text-[#25221F]"
+              className="text-xs font-semibold text-[#B08D57] underline decoration-[#B08D57]/40 underline-offset-4 transition-all hover:text-[#25221F] hover:decoration-[#B08D57]"
             >
               Clear filters
             </button>
@@ -221,9 +239,10 @@ export default function CollectionsClient({ perfumes = [] }) {
         {/* Cart Count */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <p
-            className="text-sm font-semibold text-[#25221F]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E8E1D6] bg-white px-4 py-2 text-sm font-semibold text-[#25221F] shadow-sm"
             aria-live="polite"
           >
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#B08D57]" />
             Cart: {cartCount} {cartCount === 1 ? "item" : "items"}
           </p>
         </div>
@@ -231,7 +250,7 @@ export default function CollectionsClient({ perfumes = [] }) {
         {/* Product Grid */}
         {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredProducts.map((product) => {
+            {filteredProducts.map((product, index) => {
               const message = `Hello Noore! I'm interested in ordering:
 
 Product: ${product.name}
@@ -242,10 +261,11 @@ Please share more details.`;
               const orderUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
               return (
-                <article key={product._id} className="group">
+                <Reveal key={product._id} className="h-full" delay={(index % 4) * 0.08}>
+                <article className="group flex h-full flex-col rounded-[20px] bg-white p-3 shadow-[0_10px_40px_rgba(37,34,31,0.06)] ring-1 ring-[#E8E1D6] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(37,34,31,0.12)] hover:ring-[#B08D57]/40">
 
                   {/* Product Image */}
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#EDE7DC]">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-[#EDE7DC]">
                     <Image
                       src={product.image}
                       alt={product.name || "Noore perfume"}
@@ -256,7 +276,7 @@ Please share more details.`;
 
                     {/* Product Badge */}
                     {product.badge && (
-                      <span className="absolute left-4 top-4 z-10 bg-[#F8F5EF] px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#8D7045]">
+                      <span className="absolute left-4 top-4 z-10 rounded-full bg-white/95 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#8D7045] shadow-md backdrop-blur">
                         {product.badge}
                       </span>
                     )}
@@ -266,15 +286,15 @@ Please share more details.`;
                       type="button"
                       onClick={() => handleAddToCart(product)}
                       aria-label={`Add ${product.name} to cart`}
-                      className="absolute bottom-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#F8F5EF] text-[#25221F] transition-all hover:bg-[#B08D57] hover:text-white sm:translate-y-3 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
+                      className="absolute bottom-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#25221F] shadow-lg backdrop-blur transition-all duration-300 hover:scale-105 hover:bg-[#B08D57] hover:text-white opacity-100 sm:translate-y-3 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
                     >
                       <ShoppingBag width={18} height={18} />
                     </button>
                   </div>
 
                   {/* Product Details */}
-                  <div className="pt-5">
-                    <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A18B6B]">
+                  <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
+                    <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B08D57]">
                       {product.category}
                     </p>
 
@@ -287,7 +307,7 @@ Please share more details.`;
                         <ArrowUpRight
                         width={18}
                         height={18}
-                        className="shrink-0 text-[#B08D57]"
+                        className="shrink-0 text-[#B08D57] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                       />
                       </Link>
                     </div>
@@ -297,8 +317,8 @@ Please share more details.`;
                     </p>
 
                     {/* Price */}
-                    <div className="mt-3 flex items-center gap-3">
-                      <span className="text-base font-semibold text-[#25221F]">
+                    <div className="mb-5 mt-3 flex items-center gap-3">
+                      <span className="font-[var(--font-heading)] text-xl font-semibold text-[#25221F]">
                         ৳{Number(product.price).toLocaleString("en-BD")}
                       </span>
 
@@ -310,13 +330,13 @@ Please share more details.`;
                     </div>
 
                     {/* Actions */}
-                    <div className="mt-5 grid grid-cols-2 gap-2">
+                    <div className="mt-auto grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => handleAddToCart(product)}
-                        className="flex items-center justify-center gap-2 border border-[#D8CBB8] px-3 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#25221F] transition-all duration-300 hover:border-[#B08D57] hover:text-[#8D7045]"
+                        className="flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#D8CBB8] bg-white px-2 py-3.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#25221F] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#25221F] hover:bg-[#25221F] hover:text-white"
                       >
-                        <ShoppingBag width={15} height={15} />
+                        <ShoppingBag width={14} height={14} className="shrink-0" />
                         Add to Cart
                       </button>
 
@@ -324,21 +344,23 @@ Please share more details.`;
                         href={orderUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2 bg-[#25221F] px-3 py-3.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#B08D57]"
+                        className="flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#25221F] px-2 py-3.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-white shadow-md shadow-[#25221F]/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B08D57] hover:shadow-lg hover:shadow-[#B08D57]/25"
                       >
                         Buy Now
-                        <ArrowUpRight width={15} height={15} />
+                        <ArrowUpRight width={14} height={14} className="shrink-0" />
                       </Link>
                     </div>
                   </div>
                 </article>
+                </Reveal>
               );
             })}
           </div>
         ) : (
           /* Empty State */
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#B08D57]">
+          <Reveal>
+          <div className="flex flex-col items-center justify-center rounded-[20px] border border-dashed border-[#B08D57]/40 bg-white/70 px-6 py-20 text-center">
+            <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#B08D57] to-[#8D7045] text-white shadow-lg shadow-[#B08D57]/30">
               <Magnifier width={25} height={25} />
             </div>
 
@@ -354,11 +376,12 @@ Please share more details.`;
             <button
               type="button"
               onClick={handleClearFilters}
-              className="mt-7 bg-[#25221F] px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#B08D57]"
+              className="mt-7 rounded-full bg-[#25221F] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-xl shadow-[#25221F]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B08D57] hover:shadow-[#B08D57]/30"
             >
               View All Fragrances
             </button>
           </div>
+          </Reveal>
         )}
       </section>
     </div>

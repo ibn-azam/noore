@@ -1,5 +1,6 @@
 
 import CollectionsClient from "./CollectionsClient";
+import MotionProvider from "@/components/motion/MotionProvider";
 
 async function getPerfumes() {
   try {
@@ -25,5 +26,9 @@ async function getPerfumes() {
 export default async function CollectionsPage() {
   const perfumes = await getPerfumes();
 
-  return <CollectionsClient perfumes={perfumes} />;
+  return (
+    <MotionProvider>
+      <CollectionsClient perfumes={perfumes} />
+    </MotionProvider>
+  );
 }

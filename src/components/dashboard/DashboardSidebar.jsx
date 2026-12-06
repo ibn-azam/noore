@@ -17,6 +17,7 @@ import {
   Persons,
   Briefcase,
   CirclePlus,
+  Heart,
 } from "@gravity-ui/icons";
 import { Avatar, Button, Drawer } from "@heroui/react";
 import Link from "next/link";
@@ -42,7 +43,7 @@ export function DashboardSidebar() {
     {
       icon: CirclePlus,
       href: "/dashboard/admin/add-products",
-      label: "Add-Products",
+      label: "Add Products",
     },
     {
       icon: Tags,
@@ -80,10 +81,10 @@ export function DashboardSidebar() {
     {
       icon: ShoppingBag,
       href: "/dashboard/user/orders",
-      label: "My-Orders",
+      label: "My Orders",
     },
     {
-      icon: ShoppingBag,
+      icon: Heart,
       href: "/dashboard/user/wishlist",
       label: "Wishlist",
     },
@@ -121,10 +122,10 @@ export function DashboardSidebar() {
           <Link
             href={item.href}
             key={item.href}
-            className={`group flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-all duration-200 ${
+            className={`group flex h-11 items-center gap-3 rounded-full px-4 text-sm font-medium transition-all duration-300 ${
               isActive
-                ? "bg-[#25221F] text-white shadow-sm"
-                : "text-[#77716A] hover:bg-[#F0EBE2] hover:text-[#25221F]"
+                ? "bg-[#25221F] text-white shadow-md shadow-[#25221F]/20"
+                : "text-[#77716A] hover:bg-white hover:text-[#25221F] hover:shadow-sm"
             }`}
           >
             <item.icon
@@ -146,19 +147,19 @@ export function DashboardSidebar() {
       <Avatar size="md">
         <Avatar.Image
           src={user?.image || ""}
-          alt={user?.name || "Admin"}
+          alt={user?.name || "Account"}
         />
-        <Avatar.Fallback className="bg-[#EAE1D2] text-[#25221F] font-semibold">
-          {user?.name?.slice(0, 2).toUpperCase() || "AD"}
+        <Avatar.Fallback className="bg-gradient-to-br from-[#B08D57] to-[#8D7045] text-white font-semibold shadow-md shadow-[#B08D57]/30">
+          {user?.name?.slice(0, 2).toUpperCase() || "AC"}
         </Avatar.Fallback>
       </Avatar>
 
       <div className="min-w-0 flex-1">
         <h4 className="truncate text-sm font-semibold text-[#25221F]">
-          {isPending ? "Loading..." : user?.name || "Admin"}
+          {isPending ? "Loading..." : user?.name || "Account"}
         </h4>
         <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]">
-          {user?.role || "Admin"}
+          {user?.role || "Account"}
         </p>
       </div>
     </div>
@@ -169,7 +170,7 @@ export function DashboardSidebar() {
       <button
         type="button"
         onClick={handleSignOut}
-        className="flex h-11 items-center gap-3 rounded-lg px-3 text-sm text-red-600 transition-colors hover:bg-red-50"
+        className="flex h-11 items-center gap-3 rounded-full px-4 text-sm font-medium text-red-600 transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-50 hover:shadow-sm"
       >
         <ArrowRightFromSquare className="size-5" />
         Sign Out
@@ -180,11 +181,11 @@ export function DashboardSidebar() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-[#E8E1D6] bg-[#FDFBF7] p-5 lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-[#E8E1D6] bg-[linear-gradient(180deg,#FDFBF7_0%,#F8F5EF_100%)] p-5 shadow-[10px_0_40px_rgba(37,34,31,0.04)] lg:flex">
         <div className="flex min-h-0 flex-1 flex-col">
           {/* Brand */}
           <Link href="/" className="inline-flex items-center gap-2 py-2">
-            <span className="flex size-9 items-center justify-center rounded-full bg-[#25221F] font-heading text-xl text-[#C9A66B]">
+            <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-[#B08D57] to-[#8D7045] font-heading text-xl text-white shadow-md shadow-[#B08D57]/30">
               N
             </span>
 
@@ -201,10 +202,10 @@ export function DashboardSidebar() {
           {userInfo}
 
           <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#A49D93]">
-            Management
+            {user?.role === "admin" ? "Management" : "Menu"}
           </p>
 
-          <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {navContent}
           </div>
         </div>
@@ -212,12 +213,22 @@ export function DashboardSidebar() {
         {bottomLinks}
       </aside>
 
-      {/* Mobile Sidebar */}
+      {/* Mobile Top Bar + Sidebar Drawer */}
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[#E8E1D6] bg-[#FDFBF7]/95 px-4 py-3 backdrop-blur lg:hidden">
+        <Link href="/" className="inline-flex items-center gap-2">
+          <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-[#B08D57] to-[#8D7045] font-heading text-xl text-white shadow-md shadow-[#B08D57]/30">
+            N
+          </span>
+          <span className="font-heading text-xl font-semibold tracking-wide text-[#25221F]">
+            NOORE
+          </span>
+        </Link>
+
       <Drawer>
         <Button
           isIconOnly
           aria-label="Open dashboard navigation"
-          className="fixed right-4 top-4 z-30 bg-[#25221F] text-[#C9A66B] shadow-md lg:hidden"
+          className="rounded-full bg-[#25221F] text-[#C9A66B] shadow-lg shadow-[#25221F]/20"
           variant="secondary"
         >
           <LayoutSideContent className="size-5" />
@@ -231,7 +242,7 @@ export function DashboardSidebar() {
               <Drawer.Header>
                 <Drawer.Heading>
                   <Link href="/" className="flex items-center gap-2">
-                    <span className="flex size-9 items-center justify-center rounded-full bg-[#25221F] font-heading text-xl text-[#C9A66B]">
+                    <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-[#B08D57] to-[#8D7045] font-heading text-xl text-white shadow-md shadow-[#B08D57]/30">
                       N
                     </span>
 
@@ -246,7 +257,7 @@ export function DashboardSidebar() {
                 {userInfo}
 
                 <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#A49D93]">
-                  Management
+                  {user?.role === "admin" ? "Management" : "Menu"}
                 </p>
 
                 {navContent}
@@ -259,6 +270,7 @@ export function DashboardSidebar() {
           </Drawer.Content>
         </Drawer.Backdrop>
       </Drawer>
+      </div>
     </>
   );
 }
