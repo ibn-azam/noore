@@ -20,7 +20,7 @@ function DeletePerfumeModal({
         variant="blur"
       >
         <AlertDialog.Container placement="center">
-          <AlertDialog.Dialog className="rounded-2xl border border-[#E8E1D6] bg-white">
+          <AlertDialog.Dialog className="rounded-[24px] border border-[#E8E1D6] bg-white shadow-[0_30px_70px_rgba(37,34,31,0.25)] ring-1 ring-black/5">
             <AlertDialog.Header>
               <AlertDialog.Icon status="danger">
                 <Trash2 size={22} />
@@ -48,7 +48,7 @@ function DeletePerfumeModal({
                 slot="close"
                 variant="outline"
                 isDisabled={isDeleting}
-                className="rounded-xl"
+                className="rounded-full px-5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] shadow-sm transition-all duration-300 hover:-translate-y-0.5"
               >
                 Cancel
               </Button>
@@ -56,7 +56,7 @@ function DeletePerfumeModal({
               <Button
                 onPress={onConfirm}
                 isDisabled={isDeleting}
-                className="rounded-xl bg-red-600 text-white hover:bg-red-700"
+                className="rounded-full bg-red-600 px-5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-white shadow-lg shadow-red-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 disabled:opacity-60"
               >
                 {isDeleting ? "Deleting..." : "Delete Product"}
               </Button>

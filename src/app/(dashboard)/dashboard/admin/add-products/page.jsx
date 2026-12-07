@@ -11,6 +11,8 @@ import {
   Plus,
 } from "lucide-react";
 import { uploadImageToImgbb } from "@/lib/actions/uploadImage";
+import Reveal from "@/components/motion/Reveal";
+import MotionProvider from "@/components/motion/MotionProvider";
 
 function AddProductsPage() {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -176,33 +178,37 @@ removeImage();
   };
 
   return (
-    <section className="my-4 mx-auto w-[calc(100%_-_2rem)] space-y-4">
+    <MotionProvider>
+    <section className="mx-auto w-[calc(100%_-_2rem)] space-y-5 py-6 md:py-8">
 
       {/* Page Header */}
+      <Reveal>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
        <div>
-          <h1 className="font-heading text-3xl font-semibold text-[#25221F]">
+          <h1 className="font-heading text-4xl font-medium leading-tight text-[#25221F] md:text-5xl">
             Add New Product
           </h1>
-          <p className="mt-1 text-sm text-[#77716A]">
+          <p className="mt-3 text-sm leading-7 text-[#77716A]">
             Add a new fragrance to your Noore collection.
           </p>
         </div>
       </div>
+      </Reveal>
 
       {/* Notifications */}
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+        <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-medium text-red-600 shadow-sm">
           {error}
         </div>
       )}
 
       {success && (
-        <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+        <div className="rounded-2xl border border-green-200 bg-green-50 px-5 py-4 text-sm font-medium text-green-700 shadow-sm">
           {success}
         </div>
       )}
 
+      <Reveal>
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
 
@@ -210,9 +216,9 @@ removeImage();
           <div className="space-y-6 lg:col-span-2">
 
             {/* Product Information */}
-            <div className="rounded-2xl border border-[#E8E1D6] bg-white p-5 sm:p-6">
+            <div className="rounded-[20px] border border-[#E8E1D6] bg-white p-5 shadow-[0_10px_35px_rgba(37,34,31,0.05)] ring-1 ring-[#E8E1D6]/60 sm:p-6">
               <div className="mb-6">
-                <h2 className="font-heading text-xl font-semibold text-[#25221F]">
+                <h2 className="font-heading text-2xl font-semibold text-[#25221F]">
                   Product Information
                 </h2>
                 <p className="mt-1 text-sm text-[#A49D93]">
@@ -224,7 +230,7 @@ removeImage();
 
                 {/* Product Name */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-[#55504A]">
+                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                     Product Name <span className="text-red-500">*</span>
                   </label>
 
@@ -235,14 +241,14 @@ removeImage();
                     onChange={handleChange}
                     placeholder="e.g. Oud Royale"
                     required
-                    className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none transition focus:border-[#B08D57]"
+                    className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
                   />
                 </div>
 
                 {/* Category and SKU */}
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-[#55504A]">
+                    <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                       Category <span className="text-red-500">*</span>
                     </label>
 
@@ -251,7 +257,7 @@ removeImage();
                       value={formData.category}
                       onChange={handleChange}
                       required
-                      className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none focus:border-[#B08D57]"
+                      className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
                     >
                       <option value="">Select category</option>
                       <option value="Woody & Oriental">
@@ -269,7 +275,7 @@ removeImage();
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-[#55504A]">
+                    <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                       Product SKU
                     </label>
 
@@ -279,14 +285,14 @@ removeImage();
                       value={formData.sku}
                       onChange={handleChange}
                       placeholder="e.g. NOR-001"
-                      className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none focus:border-[#B08D57]"
+                      className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
                     />
                   </div>
                 </div>
 
                 {/* Description */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-[#55504A]">
+                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                     Product Description <span className="text-red-500">*</span>
                   </label>
 
@@ -297,16 +303,16 @@ removeImage();
                     rows={5}
                     required
                     placeholder="Describe the fragrance, its notes, character, and appeal..."
-                    className="w-full resize-none rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none transition focus:border-[#B08D57]"
+                    className="w-full resize-none rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm leading-7 text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
                   />
                 </div>
               </div>
             </div>
 
             {/* Pricing and Inventory */}
-            <div className="rounded-2xl border border-[#E8E1D6] bg-white p-5 sm:p-6">
+            <div className="rounded-[20px] border border-[#E8E1D6] bg-white p-5 shadow-[0_10px_35px_rgba(37,34,31,0.05)] ring-1 ring-[#E8E1D6]/60 sm:p-6">
               <div className="mb-6">
-                <h2 className="font-heading text-xl font-semibold text-[#25221F]">
+                <h2 className="font-heading text-2xl font-semibold text-[#25221F]">
                   Pricing & Inventory
                 </h2>
                 <p className="mt-1 text-sm text-[#A49D93]">
@@ -318,7 +324,7 @@ removeImage();
 
                 {/* Selling Price */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-[#55504A]">
+                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                     Selling Price (BDT) <span className="text-red-500">*</span>
                   </label>
 
@@ -335,14 +341,14 @@ removeImage();
                       min="1"
                       required
                       placeholder="1850"
-                      className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] py-3 pl-9 pr-4 text-sm outline-none focus:border-[#B08D57]"
+                      className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 py-3.5 pl-9 pr-4 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
                     />
                   </div>
                 </div>
 
                 {/* Previous Price */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-[#55504A]">
+                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                     Previous Price (BDT)
                   </label>
 
@@ -358,14 +364,14 @@ removeImage();
                       onChange={handleChange}
                       min="0"
                       placeholder="2200"
-                      className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] py-3 pl-9 pr-4 text-sm outline-none focus:border-[#B08D57]"
+                      className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 py-3.5 pl-9 pr-4 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
                     />
                   </div>
                 </div>
 
                 {/* Stock */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-[#55504A]">
+                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                     Available Stock <span className="text-red-500">*</span>
                   </label>
 
@@ -377,13 +383,13 @@ removeImage();
                     min="0"
                     required
                     placeholder="e.g. 25"
-                    className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none focus:border-[#B08D57]"
+                    className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
                   />
                 </div>
 
                 {/* Status */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-[#55504A]">
+                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                     Product Status
                   </label>
 
@@ -391,7 +397,7 @@ removeImage();
                     name="status"
                     value={formData.status}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none focus:border-[#B08D57]"
+                    className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
                   >
                     <option value="Active">Active</option>
                     <option value="Draft">Draft</option>
@@ -405,8 +411,8 @@ removeImage();
           <div className="space-y-6">
 
             {/* Product Image */}
-            <div className="rounded-2xl border border-[#E8E1D6] bg-white p-5">
-              <h2 className="font-heading text-xl font-semibold text-[#25221F]">
+            <div className="rounded-[20px] border border-[#E8E1D6] bg-white p-5 shadow-[0_10px_35px_rgba(37,34,31,0.05)] ring-1 ring-[#E8E1D6]/60">
+              <h2 className="font-heading text-2xl font-semibold text-[#25221F]">
                 Product Image
               </h2>
 
@@ -431,7 +437,7 @@ removeImage();
                     <button
                       type="button"
                       onClick={removeImage}
-                      className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-white text-red-500 shadow-md transition hover:bg-red-50"
+                      className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-white/95 text-red-500 shadow-md backdrop-blur transition-all duration-300 hover:scale-105 hover:bg-red-50"
                       aria-label="Remove product image"
                     >
                       <X size={17} />
@@ -440,9 +446,9 @@ removeImage();
                 ) : (
                   <label
                     htmlFor={`product-image-${inputKey}`}
-                    className="flex aspect-square w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#D9D0C3] bg-[#FDFBF7] px-4 text-center transition hover:border-[#B08D57] hover:bg-[#F8F5EF]"
+                    className="flex aspect-square w-full cursor-pointer flex-col items-center justify-center rounded-[20px] border-2 border-dashed border-[#D9D0C3] bg-[#F8F5EF]/60 px-4 text-center shadow-inner transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B08D57] hover:bg-[#F8F5EF] hover:shadow-md"
                   >
-                    <div className="flex size-14 items-center justify-center rounded-2xl bg-[#F0E9DD] text-[#B08D57]">
+                    <div className="flex size-14 items-center justify-center rounded-full bg-gradient-to-br from-[#B08D57] to-[#8D7045] text-white shadow-lg shadow-[#B08D57]/30">
                       <ImagePlus size={26} />
                     </div>
 
@@ -472,7 +478,7 @@ removeImage();
                 {imagePreview && (
                   <label
                     htmlFor={`product-image-${inputKey}`}
-                    className="mt-3 block w-full cursor-pointer rounded-xl border border-[#E8E1D6] py-2.5 text-center text-sm font-medium text-[#77716A] transition hover:border-[#B08D57] hover:text-[#B08D57]"
+                    className="mt-3 block w-full cursor-pointer rounded-full border border-[#25221F]/20 bg-white px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.15em] text-[#25221F] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#25221F] hover:bg-[#25221F] hover:text-white"
                   >
                     Change Image
                   </label>
@@ -481,8 +487,8 @@ removeImage();
             </div>
 
             {/* Publish Product */}
-            <div className="rounded-2xl border border-[#E8E1D6] bg-white p-5">
-              <h2 className="font-heading text-xl font-semibold text-[#25221F]">
+            <div className="rounded-[20px] border border-[#E8E1D6] bg-white p-5 shadow-[0_10px_35px_rgba(37,34,31,0.05)] ring-1 ring-[#E8E1D6]/60">
+              <h2 className="font-heading text-2xl font-semibold text-[#25221F]">
                 Publish Product
               </h2>
 
@@ -495,7 +501,7 @@ removeImage();
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25221F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#B08D57] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25221F] px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-white shadow-xl shadow-[#25221F]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B08D57] hover:shadow-[#B08D57]/30 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Plus size={17} />
                   {isSubmitting ? "Uploading & Saving..." : "Add Product"}
@@ -503,7 +509,7 @@ removeImage();
 
                 <Link
                   href="/dashboard/admin/products"
-                  className="block w-full rounded-xl border border-[#E8E1D6] px-4 py-3 text-center text-sm font-semibold text-[#77716A] transition hover:bg-[#F8F5EF]"
+                  className="block w-full rounded-full border border-[#25221F]/20 bg-white px-4 py-3.5 text-center text-xs font-bold uppercase tracking-[0.15em] text-[#25221F] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#25221F] hover:bg-[#25221F] hover:text-white"
                 >
                   Cancel
                 </Link>
@@ -512,7 +518,9 @@ removeImage();
           </div>
         </div>
       </form>
+      </Reveal>
     </section>
+    </MotionProvider>
   );
 }
 

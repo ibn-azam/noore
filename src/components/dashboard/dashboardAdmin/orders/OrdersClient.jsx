@@ -18,6 +18,8 @@ import {
 import { toast } from "sonner";
 import Image from "next/image";
 import { authClient } from "@/lib/auth-client";
+import { motion } from "motion/react";
+import Reveal from "@/components/motion/Reveal";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -53,19 +55,28 @@ const formatDate = (date) =>
     year: "numeric",
   });
 
-function StatCard({ title, value, icon: Icon }) {
+function StatCard({ title, value, icon: Icon, index }) {
   return (
-    <div className="rounded-2xl border border-[#E8E1D6] bg-white p-5">
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-[#77716A]">{title}</p>
+    <Reveal className="h-full" delay={index * 0.08}>
+    <div className="group relative h-full overflow-hidden rounded-[20px] border border-[#E8E1D6] bg-white p-5 shadow-[0_10px_35px_rgba(37,34,31,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#B08D57]/50 hover:shadow-[0_24px_50px_rgba(37,34,31,0.12)]">
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[#B08D57] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <span aria-hidden="true" className="pointer-events-none absolute -right-1 top-3 select-none font-body! text-6xl font-semibold italic leading-none text-[#B08D57]/10 transition-colors duration-300 group-hover:text-[#B08D57]/20">
+        {index + 1}
+      </span>
 
-        <div className="rounded-xl bg-[#F8F5EF] p-3 text-[#B08D57]">
-          <Icon size={20} />
+      <div className="relative flex items-start justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#77716A]">{title}</p>
+
+          <h3 className="mt-3 font-body! text-3xl font-semibold text-[#25221F]">{value}</h3>
+        </div>
+
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#B08D57] to-[#8D7045] text-white shadow-lg shadow-[#B08D57]/30 transition-transform duration-300 group-hover:scale-105">
+          <Icon size={21} />
         </div>
       </div>
-
-      <h3 className="mt-4 text-2xl font-semibold text-[#25221F]">{value}</h3>
     </div>
+    </Reveal>
   );
 }
 
@@ -73,18 +84,24 @@ function OrderDetailsModal({ order, onClose }) {
   if (!order) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.25 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#25221F]/50 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
-      <div
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-xl"
+      <motion.div
+        initial={{ opacity: 0, y: 16, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[24px] bg-white shadow-[0_30px_70px_rgba(37,34,31,0.25)] ring-1 ring-black/5"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
         <div className="sticky top-0 flex items-center justify-between border-b border-[#E8E1D6] bg-white p-5">
           <div>
-            <h2 className="text-xl font-semibold text-[#25221F]">
+            <h2 className="font-[var(--font-heading)] text-2xl font-semibold text-[#25221F]">
               Order Details
             </h2>
             <p className="mt-1 text-sm text-[#77716A]">{order.orderNumber}</p>
@@ -92,7 +109,7 @@ function OrderDetailsModal({ order, onClose }) {
 
           <button
             onClick={onClose}
-            className="rounded-full bg-[#F8F5EF] p-2 text-[#25221F] transition hover:bg-[#E8E1D6]"
+            className="rounded-full bg-[#F8F5EF] p-2 text-[#25221F] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B08D57] hover:text-white"
           >
             <X size={20} />
           </button>
@@ -118,7 +135,7 @@ function OrderDetailsModal({ order, onClose }) {
           </div>
 
           {/* Customer Information */}
-          <div className="rounded-xl border border-[#E8E1D6] p-5">
+          <div className="rounded-2xl border border-[#E8E1D6] bg-[#FDFBF7] p-5 shadow-sm">
             <h3 className="mb-4 font-semibold text-[#25221F]">
               Customer Information
             </h3>
@@ -150,7 +167,7 @@ function OrderDetailsModal({ order, onClose }) {
           </div>
 
           {/* Shipping Address */}
-          <div className="rounded-xl border border-[#E8E1D6] p-5">
+          <div className="rounded-2xl border border-[#E8E1D6] bg-[#FDFBF7] p-5 shadow-sm">
             <h3 className="mb-3 flex items-center gap-2 font-semibold text-[#25221F]">
               <MapPin size={18} className="text-[#B08D57]" />
               Shipping Address
@@ -177,7 +194,7 @@ function OrderDetailsModal({ order, onClose }) {
               {order.items?.map((item, index) => (
                 <div
                   key={`${item.productId}-${index}`}
-                  className="flex items-center gap-4 rounded-xl border border-[#E8E1D6] p-3"
+                  className="flex items-center gap-4 rounded-2xl border border-[#E8E1D6] bg-white p-3 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B08D57]/50 hover:shadow-md"
                 >
                   <Image
                     width={100}
@@ -203,7 +220,7 @@ function OrderDetailsModal({ order, onClose }) {
           </div>
 
           {/* Payment Summary */}
-          <div className="rounded-xl bg-[#F8F5EF] p-5">
+          <div className="rounded-2xl border border-[#E8E1D6] bg-[linear-gradient(180deg,#F8F5EF_0%,#FFFFFF_100%)] p-5 shadow-inner">
             <h3 className="mb-4 font-semibold text-[#25221F]">
               Payment Summary
             </h3>
@@ -221,7 +238,7 @@ function OrderDetailsModal({ order, onClose }) {
 
               <div className="flex justify-between border-t border-[#E8E1D6] pt-3 text-base font-semibold text-[#25221F]">
                 <span>Total</span>
-                <span>{formatPrice(order.total)}</span>
+                <span className="font-[var(--font-heading)] text-xl font-semibold text-[#B08D57]">{formatPrice(order.total)}</span>
               </div>
 
               <div className="flex justify-between pt-2 text-[#77716A]">
@@ -240,13 +257,13 @@ function OrderDetailsModal({ order, onClose }) {
         <div className="border-t border-[#E8E1D6] p-5">
           <button
             onClick={onClose}
-            className="w-full rounded-xl bg-[#25221F] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#B08D57]"
+            className="w-full rounded-full bg-[#25221F] px-5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-white shadow-xl shadow-[#25221F]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B08D57] hover:shadow-[#B08D57]/30"
           >
             Close Details
           </button>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -339,7 +356,7 @@ export default function OrdersClient({ initialOrders, error }) {
 
   if (error) {
     return (
-      <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-700">
+      <div className="mx-auto mt-6 w-[calc(100%_-_2rem)] rounded-2xl border border-red-200 bg-red-50 p-5 text-sm font-medium text-red-600 shadow-sm">
         Failed to load orders. Please check your backend server and API URL.
       </div>
     );
@@ -347,47 +364,51 @@ export default function OrdersClient({ initialOrders, error }) {
 
   return (
     <>
-      <div className="my-4 mx-auto w-[calc(100%_-_2rem)] space-y-4">
+      <div className="mx-auto w-[calc(100%_-_2rem)] space-y-5 py-6 md:py-8">
         {/* Header */}
+        <Reveal>
         <div>
-          <p className="text-sm text-[#B08D57]">Order Management</p>
+          <h1 className="font-heading text-4xl font-medium leading-tight text-[#25221F] md:text-5xl">Orders</h1>
 
-          <h1 className="mt-1 text-3xl font-semibold text-[#25221F]">Orders</h1>
-
-          <p className="mt-2 text-sm text-[#77716A]">
+          <p className="mt-3 text-sm leading-7 text-[#77716A]">
             Manage and track all customer orders from one place.
           </p>
         </div>
+        </Reveal>
 
         {/* Statistics */}
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             title="Total Orders"
             value={orders.length}
             icon={ShoppingBag}
+            index={0}
           />
 
-          <StatCard title="Pending Orders" value={pendingOrders} icon={Clock} />
+          <StatCard title="Pending Orders" value={pendingOrders} icon={Clock} index={1} />
 
           <StatCard
             title="Delivered Orders"
             value={completedOrders}
             icon={CheckCircle2}
+            index={2}
           />
 
           <StatCard
             title="Order Value"
             value={formatPrice(totalRevenue)}
             icon={Truck}
+            index={3}
           />
         </div>
 
         {/* Orders Table */}
-        <div className="overflow-hidden rounded-2xl border border-[#E8E1D6] bg-white">
+        <Reveal>
+        <div className="overflow-hidden rounded-[20px] border border-[#E8E1D6] bg-white shadow-[0_10px_35px_rgba(37,34,31,0.05)] ring-1 ring-[#E8E1D6]/60">
           {/* Search and Filter */}
           <div className="flex flex-col gap-4 border-b border-[#E8E1D6] p-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-[#25221F]">
+              <h2 className="font-heading text-2xl font-semibold text-[#25221F]">
                 All Orders
               </h2>
 
@@ -397,22 +418,22 @@ export default function OrdersClient({ initialOrders, error }) {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
-              <div className="flex items-center gap-2 rounded-xl border border-[#E8E1D6] px-3">
-                <Search size={18} className="text-[#A49D93]" />
+              <div className="flex items-center gap-2 rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 shadow-inner transition-all hover:border-[#B08D57]/60 focus-within:border-[#B08D57] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#B08D57]/15">
+                <Search size={18} className="shrink-0 text-[#A49D93]" />
 
                 <input
                   type="text"
                   placeholder="Search orders..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full bg-transparent py-2.5 text-sm outline-none sm:w-52"
+                  className="w-full bg-transparent py-3.5 text-sm text-[#25221F] outline-none transition-all placeholder:text-[#A49D93] sm:w-52"
                 />
               </div>
 
               <select
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
-                className="rounded-xl border border-[#E8E1D6] bg-white px-3 py-2.5 text-sm outline-none"
+                className="rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
               >
                 <option value="All">All Statuses</option>
 
@@ -427,10 +448,12 @@ export default function OrdersClient({ initialOrders, error }) {
 
           {/* Table */}
           {filteredOrders.length === 0 ? (
-            <div className="flex flex-col items-center justify-center  py-16 text-center">
-              <ShoppingBag size={36} className="text-[#B08D57]" />
+            <div className="flex flex-col items-center justify-center px-5 py-16 text-center">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#B08D57] to-[#8D7045] text-white shadow-lg shadow-[#B08D57]/30">
+                <ShoppingBag size={27} />
+              </div>
 
-              <h3 className="mt-4 font-semibold text-[#25221F]">
+              <h3 className="mt-5 font-heading text-2xl font-semibold text-[#25221F]">
                 No orders found
               </h3>
 
@@ -443,13 +466,13 @@ export default function OrdersClient({ initialOrders, error }) {
               <table className="w-full min-w-200 text-left">
                 <thead className="bg-[#F8F5EF] text-xs uppercase tracking-wider text-[#77716A]">
                   <tr>
-                    <th className="px-5 py-4 font-medium">Order</th>
-                    <th className="px-5 py-4 font-medium">Customer</th>
-                    <th className="px-5 py-4 font-medium">Date</th>
-                    <th className="px-5 py-4 font-medium">Total</th>
-                    <th className="px-5 py-4 font-medium">Payment</th>
-                    <th className="px-5 py-4 font-medium">Status</th>
-                    <th className="px-5 py-4 font-medium">Actions</th>
+                    <th className="px-5 py-4 font-semibold">Order</th>
+                    <th className="px-5 py-4 font-semibold">Customer</th>
+                    <th className="px-5 py-4 font-semibold">Date</th>
+                    <th className="px-5 py-4 font-semibold">Total</th>
+                    <th className="px-5 py-4 font-semibold">Payment</th>
+                    <th className="px-5 py-4 font-semibold">Status</th>
+                    <th className="px-5 py-4 font-semibold">Actions</th>
                   </tr>
                 </thead>
 
@@ -483,7 +506,7 @@ export default function OrdersClient({ initialOrders, error }) {
                         {formatDate(order.createdAt)}
                       </td>
 
-                      <td className="px-5 py-5 font-semibold text-[#25221F]">
+                      <td className="whitespace-nowrap px-5 py-5 font-[var(--font-heading)] text-lg font-semibold text-[#25221F]">
                         {formatPrice(order.total)}
                       </td>
 
@@ -506,7 +529,7 @@ export default function OrdersClient({ initialOrders, error }) {
                             onChange={(e) =>
                               handleStatusChange(order._id, e.target.value)
                             }
-                            className={`rounded-full border px-3 py-2 text-xs font-medium outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
+                            className={`cursor-pointer rounded-full border px-3 py-2 text-xs font-semibold shadow-sm outline-none transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
                               statusStyles[order.orderStatus] || ""
                             }`}
                           >
@@ -530,7 +553,7 @@ export default function OrdersClient({ initialOrders, error }) {
                       <td className="px-5 py-5">
                         <button
                           onClick={() => setSelectedOrder(order)}
-                          className="flex items-center gap-2 rounded-lg border border-[#E8E1D6] px-3 py-2 text-xs font-medium text-[#25221F] transition hover:border-[#B08D57] hover:text-[#B08D57]"
+                          className="flex items-center gap-2 rounded-full border border-[#E8E1D6] bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#25221F] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#25221F] hover:bg-[#25221F] hover:text-white"
                         >
                           <Eye size={15} />
                           View
@@ -543,6 +566,7 @@ export default function OrdersClient({ initialOrders, error }) {
             </div>
           )}
         </div>
+        </Reveal>
       </div>
 
       {/* Order Details Modal */}

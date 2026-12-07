@@ -1,4 +1,5 @@
 import ProductsClient from "@/components/dashboard/dashboardAdmin/products/ProductsClient";
+import MotionProvider from "@/components/motion/MotionProvider";
 
 async function getPerfumes() {
   try {
@@ -25,5 +26,9 @@ async function getPerfumes() {
 export default async function ProductsPage() {
   const perfumes = await getPerfumes();
 
-  return <ProductsClient initialProducts={perfumes} />;
+  return (
+    <MotionProvider>
+      <ProductsClient initialProducts={perfumes} />
+    </MotionProvider>
+  );
 }

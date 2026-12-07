@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Pencil, Package, ImagePlus, X, Save } from "lucide-react";
 import { uploadImageToImgbb } from "@/lib/actions/uploadImage";
+import Reveal from "@/components/motion/Reveal";
+import MotionProvider from "@/components/motion/MotionProvider";
 
 function PerfumeDetailsClient({ perfume }) {
   const [currentPerfume, setCurrentPerfume] = useState(perfume);
@@ -146,23 +148,25 @@ function PerfumeDetailsClient({ perfume }) {
   };
 
   return (
-    <section className="mx-auto my-4 w-[calc(100%-2rem)] space-y-6">
+    <MotionProvider>
+    <section className="mx-auto w-[calc(100%-2rem)] space-y-5 py-6 md:py-8">
       {/* Header */}
+      <Reveal>
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <Link
             href="/dashboard/admin/products"
-            className="mb-3 inline-flex items-center gap-2 text-sm text-[#77716A] transition hover:text-[#B08D57]"
+            className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-[#B08D57] underline decoration-[#B08D57]/40 underline-offset-4 transition-all hover:text-[#25221F] hover:decoration-[#B08D57]"
           >
             <ArrowLeft size={16} />
             Back to Products
           </Link>
 
-          <h1 className="font-heading text-3xl font-semibold text-[#25221F]">
+          <h1 className="font-heading text-4xl font-medium leading-tight text-[#25221F] md:text-5xl">
             Perfume Details
           </h1>
 
-          <p className="mt-1 text-sm text-[#77716A]">
+          <p className="mt-3 text-sm leading-7 text-[#77716A]">
             View and manage your perfume information.
           </p>
         </div>
@@ -175,32 +179,34 @@ function PerfumeDetailsClient({ perfume }) {
               setSuccess("");
               setIsEditing(true);
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25221F] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#B08D57]"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25221F] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-white shadow-xl shadow-[#25221F]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B08D57] hover:shadow-[#B08D57]/30"
           >
             <Pencil size={17} />
             Edit Product
           </button>
         )}
       </div>
+      </Reveal>
 
       {/* Feedback */}
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm font-medium text-red-600 shadow-sm">
           {error}
         </div>
       )}
 
       {success && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-sm font-medium text-emerald-700 shadow-sm">
           {success}
         </div>
       )}
 
       {isEditing ? (
         /* Edit Form */
+        <Reveal>
         <form
           onSubmit={handleSubmit}
-          className="space-y-6 rounded-2xl border border-[#E8E1D6] bg-white p-5 sm:p-8"
+          className="space-y-6 rounded-[20px] border border-[#E8E1D6] bg-white p-5 shadow-[0_10px_35px_rgba(37,34,31,0.05)] ring-1 ring-[#E8E1D6]/60 sm:p-8"
         >
           <div>
             <h2 className="font-heading text-2xl font-semibold text-[#25221F]">
@@ -214,7 +220,7 @@ function PerfumeDetailsClient({ perfume }) {
           <div className="grid gap-5 md:grid-cols-2">
             {/* Product Name */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#55504A]">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                 Product Name
               </label>
               <input
@@ -222,13 +228,13 @@ function PerfumeDetailsClient({ perfume }) {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none focus:border-[#B08D57]"
+                className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
               />
             </div>
 
             {/* Category */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#55504A]">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                 Category
               </label>
               <select
@@ -236,7 +242,7 @@ function PerfumeDetailsClient({ perfume }) {
                 value={formData.category}
                 onChange={handleChange}
                 required
-                className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none focus:border-[#B08D57]"
+                className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
               >
                 <option value="">Select Category</option>
                 <option value="Woody & Oriental">Woody & Oriental</option>
@@ -249,7 +255,7 @@ function PerfumeDetailsClient({ perfume }) {
 
             {/* Price */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#55504A]">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                 Selling Price (BDT)
               </label>
               <input
@@ -260,13 +266,13 @@ function PerfumeDetailsClient({ perfume }) {
                 value={formData.price}
                 onChange={handleChange}
                 required
-                className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none focus:border-[#B08D57]"
+                className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
               />
             </div>
 
             {/* Old Price */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#55504A]">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                 Previous Price (BDT)
               </label>
               <input
@@ -276,13 +282,13 @@ function PerfumeDetailsClient({ perfume }) {
                 step="0.01"
                 value={formData.oldPrice}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none focus:border-[#B08D57]"
+                className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
               />
             </div>
 
             {/* Stock */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#55504A]">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                 Stock Quantity
               </label>
               <input
@@ -293,33 +299,33 @@ function PerfumeDetailsClient({ perfume }) {
                 value={formData.stock}
                 onChange={handleChange}
                 required
-                className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none focus:border-[#B08D57]"
+                className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
               />
             </div>
 
             {/* SKU */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#55504A]">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                 Product SKU
               </label>
               <input
                 name="sku"
                 value={formData.sku}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none focus:border-[#B08D57]"
+                className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
               />
             </div>
 
             {/* Status */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#55504A]">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
                 Product Status
               </label>
               <select
                 name="status"
                 value={formData.status}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none focus:border-[#B08D57]"
+                className="w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
               >
                 <option value="Active">Active</option>
                 <option value="Inactive">Inactive</option>
@@ -329,7 +335,7 @@ function PerfumeDetailsClient({ perfume }) {
 
           {/* Description */}
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#55504A]">
+            <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
               Description
             </label>
             <textarea
@@ -338,13 +344,13 @@ function PerfumeDetailsClient({ perfume }) {
               value={formData.description}
               onChange={handleChange}
               required
-              className="w-full resize-y rounded-xl border border-[#E8E1D6] bg-[#FDFBF7] px-4 py-3 text-sm outline-none focus:border-[#B08D57]"
+              className="w-full resize-y rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-4 py-3.5 text-sm leading-7 text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15"
             />
           </div>
 
           {/* Product Image */}
           <div>
-            <label className="mb-3 block text-sm font-medium text-[#55504A]">
+            <label className="mb-3 block text-xs font-semibold uppercase tracking-[0.12em] text-[#55504A]">
               Product Image
             </label>
 
@@ -352,11 +358,11 @@ function PerfumeDetailsClient({ perfume }) {
               <img
                 src={currentPerfume.image}
                 alt={currentPerfume.name}
-                className="size-28 rounded-xl border border-[#E8E1D6] object-cover"
+                className="size-28 rounded-xl border border-[#E8E1D6] object-cover shadow-sm"
               />
 
               <div>
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E8E1D6] px-4 py-3 text-sm font-medium text-[#55504A] transition hover:border-[#B08D57] hover:text-[#B08D57]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#25221F]/20 bg-white px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#25221F] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B08D57] hover:text-[#B08D57] hover:shadow-md">
                   <ImagePlus size={17} />
                   Choose New Image
                   <input
@@ -393,7 +399,7 @@ function PerfumeDetailsClient({ perfume }) {
               type="button"
               onClick={handleCancel}
               disabled={isSubmitting}
-              className="rounded-xl border border-[#E8E1D6] px-6 py-3 text-sm font-semibold text-[#55504A] transition hover:bg-[#F8F5EF] disabled:opacity-50"
+              className="rounded-full border border-[#25221F]/20 bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-[#25221F] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#25221F] hover:bg-[#25221F] hover:text-white disabled:opacity-50"
             >
               Cancel
             </button>
@@ -401,19 +407,21 @@ function PerfumeDetailsClient({ perfume }) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25221F] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#B08D57] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25221F] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-white shadow-xl shadow-[#25221F]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B08D57] hover:shadow-[#B08D57]/30 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Save size={17} />
               {isSubmitting ? "Updating..." : "Save Changes"}
             </button>
           </div>
         </form>
+        </Reveal>
       ) : (
         /* Details View */
+        <Reveal>
         <div className="grid gap-6 lg:grid-cols-5">
           {/* Image */}
-          <div className="rounded-2xl border border-[#E8E1D6] bg-white p-5 lg:col-span-2">
-            <div className="overflow-hidden rounded-xl bg-[#F8F5EF]">
+          <div className="rounded-[20px] border border-[#E8E1D6] bg-white p-5 shadow-[0_10px_35px_rgba(37,34,31,0.05)] ring-1 ring-[#E8E1D6]/60 lg:col-span-2">
+            <div className="overflow-hidden rounded-[14px] bg-[#F8F5EF]">
               <img
                 src={currentPerfume.image}
                 alt={currentPerfume.name}
@@ -421,7 +429,7 @@ function PerfumeDetailsClient({ perfume }) {
               />
             </div>
             <div className="mt-5">
-              <span className="rounded-full bg-[#F8F5EF] px-3 py-1 text-xs font-semibold text-[#B08D57]">
+              <span className="inline-flex rounded-full border border-[#B08D57]/25 bg-[#F8F5EF] px-3 py-1.5 text-xs font-semibold text-[#8D7045] shadow-sm">
                 {currentPerfume.category}
               </span>
               <h2 className="mt-3 font-heading text-2xl font-semibold text-[#25221F]">
@@ -434,7 +442,7 @@ function PerfumeDetailsClient({ perfume }) {
           </div>
 
           {/* Information */}
-          <div className="space-y-5 rounded-2xl border border-[#E8E1D6] bg-white p-5 sm:p-7 lg:col-span-3">
+          <div className="space-y-5 rounded-[20px] border border-[#E8E1D6] bg-white p-5 shadow-[0_10px_35px_rgba(37,34,31,0.05)] ring-1 ring-[#E8E1D6]/60 sm:p-7 lg:col-span-3">
             <div>
               <h2 className="font-heading text-2xl font-semibold text-[#25221F]">
                 Product Information
@@ -445,15 +453,15 @@ function PerfumeDetailsClient({ perfume }) {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl bg-[#FDFBF7] p-4">
-                <p className="text-xs text-[#77716A]">Selling Price</p>
+              <div className="rounded-2xl border border-[#E8E1D6]/70 bg-[#FDFBF7] p-4 shadow-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#77716A]">Selling Price</p>
                 <p className="mt-2 text-xl font-semibold text-[#25221F]">
                   ৳ {Number(currentPerfume.price).toLocaleString("en-BD")}
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#FDFBF7] p-4">
-                <p className="text-xs text-[#77716A]">Previous Price</p>
+              <div className="rounded-2xl border border-[#E8E1D6]/70 bg-[#FDFBF7] p-4 shadow-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#77716A]">Previous Price</p>
                 <p className="mt-2 text-xl font-semibold text-[#25221F]">
                   {currentPerfume.oldPrice
                     ? `৳ ${Number(currentPerfume.oldPrice).toLocaleString("en-BD")}`
@@ -461,16 +469,16 @@ function PerfumeDetailsClient({ perfume }) {
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#FDFBF7] p-4">
-                <p className="text-xs text-[#77716A]">Available Stock</p>
+              <div className="rounded-2xl border border-[#E8E1D6]/70 bg-[#FDFBF7] p-4 shadow-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#77716A]">Available Stock</p>
                 <p className="mt-2 flex items-center gap-2 text-xl font-semibold text-[#25221F]">
                   <Package size={19} className="text-[#B08D57]" />
                   {currentPerfume.stock} units
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#FDFBF7] p-4">
-                <p className="text-xs text-[#77716A]">Product Status</p>
+              <div className="rounded-2xl border border-[#E8E1D6]/70 bg-[#FDFBF7] p-4 shadow-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#77716A]">Product Status</p>
                 <p className="mt-2 text-xl font-semibold text-[#25221F]">
                   {currentPerfume.status || "Active"}
                 </p>
@@ -493,8 +501,10 @@ function PerfumeDetailsClient({ perfume }) {
             </div>
           </div>
         </div>
+        </Reveal>
       )}
     </section>
+    </MotionProvider>
   );
 }
 

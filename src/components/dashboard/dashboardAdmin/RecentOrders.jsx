@@ -4,6 +4,7 @@
 import React from "react";
 import { ArrowRight, Eye } from "lucide-react";
 import Link from "next/link";
+import Reveal from "@/components/motion/Reveal";
 
 const statusStyles = {
   Delivered: "bg-emerald-50 text-emerald-700",
@@ -55,11 +56,12 @@ function RecentOrders({ orders = [], loading = false }) {
   };
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-[#E8E1D6] bg-white">
+    <Reveal>
+    <section className="overflow-hidden rounded-[20px] border border-[#E8E1D6] bg-white shadow-[0_10px_35px_rgba(37,34,31,0.05)] ring-1 ring-[#E8E1D6]/60">
       {/* Header */}
       <div className="flex flex-col justify-between gap-3 border-b border-[#E8E1D6] p-5 sm:flex-row sm:items-center">
         <div>
-          <h2 className="font-heading text-xl font-semibold text-[#25221F]">
+          <h2 className="font-heading text-2xl font-semibold text-[#25221F]">
             Recent Orders
           </h2>
           <p className="mt-1 text-sm text-[#77716A]">
@@ -69,7 +71,7 @@ function RecentOrders({ orders = [], loading = false }) {
 
         <Link
           href="/dashboard/admin/orders"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#B08D57] transition-colors hover:text-[#25221F]"
+          className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-[#B08D57] underline decoration-[#B08D57]/40 underline-offset-4 transition-all hover:text-[#25221F] hover:decoration-[#B08D57]"
         >
           View All Orders
           <ArrowRight size={16} />
@@ -135,7 +137,7 @@ function RecentOrders({ orders = [], loading = false }) {
                       {formatDate(order.createdAt)}
                     </td>
 
-                    <td className="px-5 py-4 text-sm font-semibold text-[#25221F]">
+                    <td className="whitespace-nowrap px-5 py-4 font-[var(--font-heading)] text-lg font-semibold text-[#25221F]">
                       {formatCurrency(order.total)}
                     </td>
 
@@ -145,7 +147,7 @@ function RecentOrders({ orders = [], loading = false }) {
 
                     <td className="px-5 py-4">
                       <span
-                        className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+                        className={`inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm ring-1 ring-black/5 ${
                           statusStyles[status] || "bg-gray-100 text-gray-700"
                         }`}
                       >
@@ -157,7 +159,7 @@ function RecentOrders({ orders = [], loading = false }) {
                       <Link
                         href="/dashboard/admin/orders"
                         aria-label={`View ${getOrderId(order._id)}`}
-                        className="inline-flex size-8 items-center justify-center rounded-lg text-[#77716A] transition-colors hover:bg-[#F8F5EF] hover:text-[#B08D57]"
+                        className="inline-flex size-8 items-center justify-center rounded-full text-[#77716A] transition-all duration-300 hover:scale-105 hover:bg-[#B08D57] hover:text-white hover:shadow-md"
                       >
                         <Eye size={17} />
                       </Link>
@@ -170,6 +172,7 @@ function RecentOrders({ orders = [], loading = false }) {
         </table>
       </div>
     </section>
+    </Reveal>
   );
 }
 

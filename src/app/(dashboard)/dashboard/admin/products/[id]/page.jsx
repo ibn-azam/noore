@@ -1,4 +1,5 @@
 import PerfumeDetailsClient from "@/components/dashboard/dashboardAdmin/products/PerfumeDetailsClient";
+import MotionProvider from "@/components/motion/MotionProvider";
 
 async function getPerfume(id) {
   try {
@@ -28,8 +29,8 @@ export default async function PerfumeDetailsPage({ params }) {
 
   if (!perfume) {
     return (
-      <div className="p-8 text-center">
-        <h2 className="text-xl font-semibold text-[#25221F]">
+      <div className="mx-auto w-[calc(100%_-_2rem)] max-w-xl py-16 text-center">
+        <h2 className="font-heading text-3xl font-semibold text-[#25221F]">
           Perfume not found
         </h2>
         <p className="mt-2 text-sm text-[#77716A]">
@@ -39,5 +40,9 @@ export default async function PerfumeDetailsPage({ params }) {
     );
   }
 
-  return <PerfumeDetailsClient perfume={perfume} />;
+  return (
+    <MotionProvider>
+      <PerfumeDetailsClient perfume={perfume} />
+    </MotionProvider>
+  );
 }

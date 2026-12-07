@@ -1,4 +1,5 @@
 import OrdersClient from "@/components/dashboard/dashboardAdmin/orders/OrdersClient";
+import MotionProvider from "@/components/motion/MotionProvider";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 
@@ -39,5 +40,9 @@ async function getOrders() {
 export default async function OrdersPage() {
   const orders = await getOrders();
 
-  return <OrdersClient initialOrders={orders || []} error={!orders} />;
+  return (
+    <MotionProvider>
+      <OrdersClient initialOrders={orders || []} error={!orders} />
+    </MotionProvider>
+  );
 }

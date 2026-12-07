@@ -102,7 +102,7 @@ function WishlistPage() {
           </div>
         </div>
 
-        <span className="font-heading text-4xl font-semibold text-[#B08D57]">
+        <span className="font-body! text-4xl font-semibold text-[#B08D57]">
           {wishlist.length.toString().padStart(2, "0")}
         </span>
       </div>

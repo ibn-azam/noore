@@ -2,6 +2,7 @@ import { CartProvider } from "@/components/CartProvider";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
+import NooreIntro from "@/components/NooreIntro";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -23,6 +24,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${cormorant.variable} ${manrope.variable}`}>
+        <NooreIntro/>
         <CartProvider>
           <main>{children}</main>
           <Toaster position="top-right" richColors />

@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useMemo } from "react";
+import Reveal from "@/components/motion/Reveal";
 
 const months = [
   "Jan", "Feb", "Mar", "Apr",
@@ -42,10 +43,11 @@ function EarningStatistics({ orders = [], loading = false }) {
     `৳ ${amount.toLocaleString("en-BD")}`;
 
   return (
-    <div className="rounded-2xl border border-[#E8E1D6] bg-white p-5 sm:p-6">
+    <Reveal>
+    <div className="rounded-[20px] border border-[#E8E1D6] bg-white p-5 shadow-[0_10px_35px_rgba(37,34,31,0.05)] ring-1 ring-[#E8E1D6]/60 sm:p-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h3 className="font-heading text-xl font-semibold text-[#25221F]">
+          <h3 className="font-heading text-2xl font-semibold text-[#25221F]">
             Revenue Overview
           </h3>
 
@@ -98,6 +100,7 @@ function EarningStatistics({ orders = [], loading = false }) {
         </div>
       </div>
     </div>
+    </Reveal>
   );
 }
 
