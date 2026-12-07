@@ -57,8 +57,8 @@ export function DashboardSidebar() {
     },
     {
       icon: Persons,
-      href: "/dashboard/admin/customers",
-      label: "Customers",
+      href: "/dashboard/admin/users",
+      label: "Users",
     },
     {
       icon: ChartColumn,
