@@ -11,6 +11,9 @@ import {
   useState,
 } from "react";
 
+import { useRouter } from "next/navigation";
+import { savePendingCartAction } from "@/lib/auth-return";
+
 const CartContext = createContext(null);
 
 // ---- safe number helpers ----
@@ -72,6 +75,7 @@ export function CartProvider({ children }) {
 
   const requestSeq = useRef(0);
   const mutationQueue = useRef(Promise.resolve());
+  const router = useRouter();
 
   // Fetch cart
   const fetchCart = useCallback(async () => {
@@ -161,7 +165,7 @@ export function CartProvider({ children }) {
 
   // Add to cart
   const addToCart = useCallback(
-    (productId) =>
+    (productId, options = {}) =>
       runMutation(async () => {
         setError(null);
 
@@ -187,6 +191,19 @@ export function CartProvider({ children }) {
           });
 
           const result = await readJson(response);
+
+          if (response.status === 401 && !options?.skipAuthRedirect) {
+            savePendingCartAction({
+              productId,
+              returnTo: options?.returnTo,
+            });
+            router.push("/login");
+
+            return {
+              success: false,
+              message: "Please log in to continue.",
+            };
+          }
 
           if (!response.ok || result?.success === false) {
             throw new Error(
@@ -217,7 +234,7 @@ export function CartProvider({ children }) {
           };
         }
       }),
-    [fetchCart, runMutation]
+    [fetchCart, runMutation, router]
   );
 
   // Update quantity

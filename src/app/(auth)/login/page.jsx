@@ -15,12 +15,18 @@ import {
 } from "@heroui/react";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
+import { useCart } from "@/components/CartProvider";
+import {
+  consumePendingCartAction,
+  consumeReturnTo,
+} from "@/lib/auth-return";
 
 const inputClass =
   "w-full rounded-xl border border-[#E8E1D6] bg-[#F8F5EF]/50 px-5 py-4 text-sm text-[#25221F] shadow-inner outline-none transition-all placeholder:text-[#A49D93] hover:border-[#B08D57]/60 focus:border-[#B08D57] focus:bg-white focus:ring-4 focus:ring-[#B08D57]/15";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { addToCart } = useCart();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e) => {
@@ -43,7 +49,21 @@ export default function LoginPage() {
       {
         loading: "Signing in...",
         success: () => {
-          router.push("/");
+          const pendingCartAction = consumePendingCartAction();
+
+          if (pendingCartAction?.productId) {
+            addToCart(pendingCartAction.productId, {
+              skipAuthRedirect: true,
+            }).then((result) => {
+              if (!result.success) {
+                toast.error(result.message || "Failed to add product.");
+              }
+              router.push(pendingCartAction.returnTo || "/cart");
+            });
+          } else {
+            router.push(consumeReturnTo("/"));
+          }
+
           return "Signed in successfully!";
         },
         error: (err) => err.message || "Unable to sign in right now.",
@@ -53,11 +73,15 @@ export default function LoginPage() {
   };
 
   const handleGoogleSignIn = async () => {
-  const data = await authClient.signIn.social({
-    provider: "google",
-    callbackURL: "/"
-  });
-};
+    const pendingCartAction = consumePendingCartAction();
+    const callbackURL =
+      pendingCartAction?.returnTo || consumeReturnTo("/");
+
+    const data = await authClient.signIn.social({
+      provider: "google",
+      callbackURL,
+    });
+  };
 
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(180deg,#F8F5EF_0%,#FFFFFF_100%)] px-5 py-16 md:py-24">
