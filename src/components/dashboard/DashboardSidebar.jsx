@@ -1,4 +1,3 @@
-
 "use client";
 
 import { authClient, useSession } from "@/lib/auth-client";
@@ -6,10 +5,8 @@ import {
   LayoutSideContent,
   House,
   ShoppingBag,
-  Users,
   Tags,
   ChartColumn,
-  Store,
   ArrowRightFromSquare,
   BriefcaseFill,
   Gear,
@@ -18,6 +15,7 @@ import {
   Briefcase,
   CirclePlus,
   Heart,
+  PersonFill,
 } from "@gravity-ui/icons";
 import { Avatar, Button, Drawer } from "@heroui/react";
 import Link from "next/link";
@@ -88,14 +86,15 @@ export function DashboardSidebar() {
       href: "/dashboard/user/wishlist",
       label: "Wishlist",
     },
-  ]
+    {
+      icon: PersonFill,
+      href: "/dashboard/user/profile",
+      label: "Profile",
+    },
+  ];
 
   const navItems =
-  user?.role === "admin"
-    ? adminNav
-    : user?.role === "user"
-    ? userNav
-    : [];
+    user?.role === "admin" ? adminNav : user?.role === "user" ? userNav : [];
 
   const activePath = navItems
     .map((item) => item.href)
@@ -103,7 +102,7 @@ export function DashboardSidebar() {
       (itemPath) =>
         pathname === itemPath ||
         (itemPath !== "/dashboard/admin" &&
-          pathname.startsWith(itemPath + "/"))
+          pathname.startsWith(itemPath + "/")),
     )
     .sort((a, b) => b.length - a.length)[0];
 
@@ -145,10 +144,7 @@ export function DashboardSidebar() {
   const userInfo = (
     <div className="my-5 flex items-center gap-3 border-b border-[#E8E1D6] pb-5">
       <Avatar size="md">
-        <Avatar.Image
-          src={user?.image || ""}
-          alt={user?.name || "Account"}
-        />
+        <Avatar.Image src={user?.image || ""} alt={user?.name || "Account"} />
         <Avatar.Fallback className="bg-gradient-to-br from-[#B08D57] to-[#8D7045] text-white font-semibold shadow-md shadow-[#B08D57]/30">
           {user?.name?.slice(0, 2).toUpperCase() || "AC"}
         </Avatar.Fallback>
@@ -224,52 +220,50 @@ export function DashboardSidebar() {
           </span>
         </Link>
 
-      <Drawer>
-        <Button
-          isIconOnly
-          aria-label="Open dashboard navigation"
-          className="rounded-full bg-[#25221F] text-[#C9A66B] shadow-lg shadow-[#25221F]/20"
-          variant="secondary"
-        >
-          <LayoutSideContent className="size-5" />
-        </Button>
+        <Drawer>
+          <Button
+            isIconOnly
+            aria-label="Open dashboard navigation"
+            className="rounded-full bg-[#25221F] text-[#C9A66B] shadow-lg shadow-[#25221F]/20"
+            variant="secondary"
+          >
+            <LayoutSideContent className="size-5" />
+          </Button>
 
-        <Drawer.Backdrop>
-          <Drawer.Content placement="left" className="bg-[#FDFBF7]">
-            <Drawer.Dialog>
-              <Drawer.CloseTrigger />
+          <Drawer.Backdrop>
+            <Drawer.Content placement="left" className="bg-[#FDFBF7]">
+              <Drawer.Dialog>
+                <Drawer.CloseTrigger />
 
-              <Drawer.Header>
-                <Drawer.Heading>
-                  <Link href="/" className="flex items-center gap-2">
-                    <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-[#B08D57] to-[#8D7045] font-heading text-xl text-white shadow-md shadow-[#B08D57]/30">
-                      N
-                    </span>
+                <Drawer.Header>
+                  <Drawer.Heading>
+                    <Link href="/" className="flex items-center gap-2">
+                      <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-[#B08D57] to-[#8D7045] font-heading text-xl text-white shadow-md shadow-[#B08D57]/30">
+                        N
+                      </span>
 
-                    <span className="font-heading text-2xl font-semibold tracking-wide text-[#25221F]">
-                      NOORE
-                    </span>
-                  </Link>
-                </Drawer.Heading>
-              </Drawer.Header>
+                      <span className="font-heading text-2xl font-semibold tracking-wide text-[#25221F]">
+                        NOORE
+                      </span>
+                    </Link>
+                  </Drawer.Heading>
+                </Drawer.Header>
 
-              <Drawer.Body className="flex flex-col">
-                {userInfo}
+                <Drawer.Body className="flex flex-col">
+                  {userInfo}
 
-                <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#A49D93]">
-                  {user?.role === "admin" ? "Management" : "Menu"}
-                </p>
+                  <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#A49D93]">
+                    {user?.role === "admin" ? "Management" : "Menu"}
+                  </p>
 
-                {navContent}
+                  {navContent}
 
-                <div className="mt-auto pt-6">
-                  {bottomLinks}
-                </div>
-              </Drawer.Body>
-            </Drawer.Dialog>
-          </Drawer.Content>
-        </Drawer.Backdrop>
-      </Drawer>
+                  <div className="mt-auto pt-6">{bottomLinks}</div>
+                </Drawer.Body>
+              </Drawer.Dialog>
+            </Drawer.Content>
+          </Drawer.Backdrop>
+        </Drawer>
       </div>
     </>
   );

@@ -3,7 +3,7 @@ import { ArrowLeft, SearchX } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-[75vh] items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#F8F5EF_0%,#FFFFFF_100%)] px-4 py-16">
+    <div className="relative flex min-h-[75vh] items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#F8F5EF_0%,#FFFFFF_100%)] px-4 py-16">
       {/* Loader-style keyframes colocated so animations run before hydration */}
       <style>{`
         @keyframes notfound-fade-up {
@@ -83,6 +83,6 @@ export default function NotFound() {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

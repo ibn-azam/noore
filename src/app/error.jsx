@@ -10,7 +10,7 @@ export default function Error({ error, reset }) {
   }, [error]);
 
   return (
-    <main className="relative flex min-h-[70vh] items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#F8F5EF_0%,#FFFFFF_100%)] px-4 py-16">
+    <div className="relative flex min-h-[70vh] items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#F8F5EF_0%,#FFFFFF_100%)] px-4 py-16">
       {/* Loader-style keyframes colocated so animations run before hydration */}
       <style>{`
         @keyframes error-fade-up {
@@ -45,7 +45,7 @@ export default function Error({ error, reset }) {
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-6 top-10 select-none font-[var(--font-heading)] text-[10rem] font-semibold italic leading-none text-[#B08D57]/5 md:text-[14rem]"
+        className="pointer-events-none absolute -right-6 top-10 select-none font-heading text-[10rem] font-semibold italic leading-none text-[#B08D57]/5 md:text-[14rem]"
       >
         Noore
       </span>
@@ -98,6 +98,6 @@ export default function Error({ error, reset }) {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -2,9 +2,8 @@ import { LoaderCircle } from "lucide-react";
 
 export default function Loading() {
   return (
-    <main
-      role="status"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#F8F5EF_0%,#FFFFFF_100%)] px-4 py-16 "
+    <div
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#F8F5EF_0%,#FFFFFF_100%)] px-4 py-16"
     >
       {/* Loader keyframes colocated so animations run from first paint, before hydration */}
       <style>{`
@@ -48,12 +47,12 @@ export default function Loading() {
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-6 top-10 select-none font-[var(--font-heading)] text-[10rem] font-semibold italic leading-none text-[#B08D57]/5 md:text-[14rem]"
+        className="pointer-events-none absolute -right-6 top-10 select-none font-heading text-[10rem] font-semibold italic leading-none text-[#B08D57]/5 md:text-[14rem]"
       >
         Noore
       </span>
 
-      <div className="loading-enter relative text-center">
+      <div role="status" className="loading-enter relative text-center">
         <div className="relative mx-auto flex size-20 items-center justify-center rounded-full border border-[#E8E1D6] bg-white shadow-xl shadow-[#B08D57]/15">
           <span
             aria-hidden="true"
@@ -92,6 +91,6 @@ export default function Loading() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }
