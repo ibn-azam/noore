@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { ArrowLeft, Package, ShoppingBag } from "lucide-react";
 import Image from "next/image";
+import WishlistButton from "@/components/WishlistButton";
 
 async function getPerfume(id) {
   try {
@@ -76,13 +77,19 @@ export default async function PerfumeDetailsPage({ params }) {
 
         {/* Product Image */}
         <div className="rounded-2xl border border-[#E8E1D6] bg-white p-5 lg:col-span-2">
-          <div className="overflow-hidden rounded-xl bg-[#F8F5EF]">
+          <div className="relative overflow-hidden rounded-xl bg-[#F8F5EF]">
             <Image
-                width={800}
-                height={800}
-              src={perfume.image}   
+              width={800}
+              height={800}
+              src={perfume.image}
               alt={perfume.name}
               className="aspect-square w-full object-cover"
+            />
+
+            {/* Wishlist Button */}
+            <WishlistButton
+              productId={perfume._id.toString()}
+              className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-md transition hover:bg-[#F8F5EF]"
             />
           </div>
 
