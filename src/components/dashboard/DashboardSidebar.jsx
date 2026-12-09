@@ -8,14 +8,12 @@ import {
   Tags,
   ChartColumn,
   ArrowRightFromSquare,
-  BriefcaseFill,
   Gear,
-  ShoppingCart,
   Persons,
   Briefcase,
   CirclePlus,
   Heart,
-  PersonFill,
+  Person,
 } from "@gravity-ui/icons";
 import { Avatar, Button, Drawer } from "@heroui/react";
 import Link from "next/link";
@@ -87,7 +85,7 @@ export function DashboardSidebar() {
       label: "Wishlist",
     },
     {
-      icon: PersonFill,
+      icon: Person,
       href: "/dashboard/user/profile",
       label: "Profile",
     },

@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   UserRound,
   Mail,
@@ -10,20 +12,28 @@ import {
   X,
   Check,
   LoaderCircle,
+  Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import Reveal from "@/components/motion/Reveal";
 import MotionProvider from "@/components/motion/MotionProvider";
+import DeleteAccountModal from "@/components/dashboard/dashboardUser/DeleteAccountModal";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export default function UserProfilePage() {
+  const router = useRouter();
+
   const [user, setUser] = useState(null);
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [editing, setEditing] = useState(false);
+
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState(null);
 
   // Get authentication token
   const getToken = async () => {
@@ -68,6 +78,7 @@ export default function UserProfilePage() {
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => fetchProfile());
+
     return () => cancelAnimationFrame(frame);
   }, []);
 
@@ -121,6 +132,51 @@ export default function UserProfilePage() {
       toast.error(error.message || "Failed to update profile.");
     } finally {
       setSaving(false);
+    }
+  };
+
+  // Delete account using Better Auth
+  const handleDeleteAccount = async (password) => {
+    try {
+      setDeleting(true);
+      setDeleteError(null);
+
+      const { error } = await authClient.deleteUser(
+        password ? { password } : {}
+      );
+
+      if (error) {
+        // Sessions older than a day are no longer "fresh": Better Auth
+        // then requires the account password to delete the user.
+        if (error.code === "SESSION_EXPIRED" && !password) {
+          throw new Error(
+            "Your session has expired. Enter your password above to confirm deletion, or sign in again and retry."
+          );
+        }
+
+        if (error.code === "CREDENTIAL_ACCOUNT_NOT_FOUND") {
+          throw new Error(
+            "This account has no password (for example, Google sign-in). Leave the password field empty and try again."
+          );
+        }
+
+        throw new Error(
+          error.message || "Failed to delete your account."
+        );
+      }
+
+      toast.success("Your account has been deleted.");
+
+      setShowDeleteModal(false);
+      setDeleteError(null);
+
+      router.replace("/");
+      router.refresh();
+    } catch (error) {
+      console.error("Delete Account Error:", error);
+      setDeleteError(error.message || "Failed to delete account.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -369,6 +425,54 @@ export default function UserProfilePage() {
             </form>
           </div>
         </Reveal>
+
+        {/* Delete Account Section */}
+        <Reveal>
+          <div className="overflow-hidden rounded-[20px] border border-red-200 bg-white shadow-[0_10px_35px_rgba(37,34,31,0.04)]">
+            <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-red-50">
+                  <Trash2 size={21} className="text-red-600" />
+                </div>
+
+                <div>
+                  <h3 className="font-heading text-2xl font-semibold text-[#25221F]">
+                    Delete Account
+                  </h3>
+
+                  <p className="mt-2 max-w-xl text-sm leading-7 text-[#77716A]">
+                    Permanently delete your Noore account and its
+                    authentication information. You will no longer be able
+                    to sign in using this account.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowDeleteModal(true)}
+                disabled={deleting}
+                className="flex shrink-0 items-center justify-center gap-2 rounded-full border border-red-200 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-red-600 transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-600 hover:text-white disabled:opacity-50"
+              >
+                <Trash2 size={16} />
+                Delete Account
+              </button>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Separate Delete Modal */}
+        <DeleteAccountModal
+          key={showDeleteModal ? "delete-open" : "delete-closed"}
+          isOpen={showDeleteModal}
+          onClose={() => {
+            setShowDeleteModal(false);
+            setDeleteError(null);
+          }}
+          onConfirm={handleDeleteAccount}
+          deleting={deleting}
+          error={deleteError}
+        />
       </section>
     </MotionProvider>
   );

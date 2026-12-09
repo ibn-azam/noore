@@ -19,7 +19,10 @@ export const auth = betterAuth({
       role:{
         defaultValue:"user"
       }
-    }
+    },
+    deleteUser: {
+      enabled: true,
+    },
   },
   session:{
     cookieCache:{
