@@ -1,5 +1,6 @@
 import PerfumeDetailsClient from "@/components/dashboard/dashboardAdmin/products/PerfumeDetailsClient";
 import MotionProvider from "@/components/motion/MotionProvider";
+import ProductReviews from "@/components/ProductReviews";
 
 async function getPerfume(id) {
   try {
@@ -43,6 +44,7 @@ export default async function PerfumeDetailsPage({ params }) {
   return (
     <MotionProvider>
       <PerfumeDetailsClient perfume={perfume} />
+      <ProductReviews productId={perfume._id.toString()} />
     </MotionProvider>
   );
 }

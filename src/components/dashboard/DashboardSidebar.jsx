@@ -14,6 +14,7 @@ import {
   CirclePlus,
   Heart,
   Person,
+  Star,
 } from "@gravity-ui/icons";
 import { Avatar, Button, Drawer } from "@heroui/react";
 import Link from "next/link";
@@ -57,9 +58,9 @@ export function DashboardSidebar() {
       label: "Users",
     },
     {
-      icon: ChartColumn,
-      href: "/dashboard/admin/analytics",
-      label: "Analytics",
+      icon: Star,
+      href: "/dashboard/admin/reviews",
+      label: "Reviews",
     },
     {
       icon: Gear,

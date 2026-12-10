@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Package, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import WishlistButton from "@/components/WishlistButton";
+import ProductReviews from "@/components/ProductReviews";
 
 async function getPerfume(id) {
   try {
@@ -51,7 +52,7 @@ export default async function PerfumeDetailsPage({ params }) {
   }
 
   return (
-    <section className="mx-auto my-6 w-[calc(100%-2rem)] max-w-6xl space-y-6">
+    <section className="mx-auto w-[calc(100%-2rem)] max-w-6xl space-y-5 py-6 md:py-8">
 
       {/* Header */}
       <div>
@@ -63,7 +64,7 @@ export default async function PerfumeDetailsPage({ params }) {
           Back to Collection
         </Link>
 
-        <h1 className="font-heading text-3xl font-semibold text-[#25221F]">
+        <h1 className="font-heading text-4xl font-medium leading-tight text-[#25221F] md:text-5xl">
           Perfume Details
         </h1>
 
@@ -73,17 +74,17 @@ export default async function PerfumeDetailsPage({ params }) {
       </div>
 
       {/* Product Details */}
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid gap-5 lg:grid-cols-5">
 
         {/* Product Image */}
-        <div className="rounded-2xl border border-[#E8E1D6] bg-white p-5 lg:col-span-2">
-          <div className="relative overflow-hidden rounded-xl bg-[#F8F5EF]">
+        <div className="group rounded-[20px] border border-[#E8E1D6] bg-white p-5 shadow-[0_10px_35px_rgba(37,34,31,0.05)] ring-1 ring-[#E8E1D6]/60 transition-all duration-300 hover:shadow-[0_20px_45px_rgba(37,34,31,0.10)] lg:col-span-2">
+          <div className="relative overflow-hidden rounded-[14px] bg-[#F8F5EF]">
             <Image
               width={800}
               height={800}
               src={perfume.image}
               alt={perfume.name}
-              className="aspect-square w-full object-cover"
+              className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
 
             {/* Wishlist Button */}
@@ -94,11 +95,11 @@ export default async function PerfumeDetailsPage({ params }) {
           </div>
 
           <div className="mt-5">
-            <span className="rounded-full bg-[#F8F5EF] px-3 py-1 text-xs font-semibold text-[#B08D57]">
+            <span className="inline-flex rounded-full border border-[#B08D57]/25 bg-[#F8F5EF] px-3 py-1.5 text-xs font-semibold text-[#8D7045] shadow-sm">
               {perfume.category}
             </span>
 
-            <h2 className="mt-3 font-heading text-3xl font-semibold text-[#25221F]">
+            <h2 className="mt-3 font-heading text-3xl font-semibold text-[#25221F] transition-colors group-hover:text-[#B08D57]">
               {perfume.name}
             </h2>
 
@@ -109,7 +110,7 @@ export default async function PerfumeDetailsPage({ params }) {
         </div>
 
         {/* Product Information */}
-        <div className="space-y-6 rounded-2xl border border-[#E8E1D6] bg-white p-5 sm:p-7 lg:col-span-3">
+        <div className="space-y-6 rounded-[20px] border border-[#E8E1D6] bg-white p-5 shadow-[0_10px_35px_rgba(37,34,31,0.05)] ring-1 ring-[#E8E1D6]/60 sm:p-7 lg:col-span-3">
 
           <div>
             <h2 className="font-heading text-2xl font-semibold text-[#25221F]">
@@ -124,7 +125,7 @@ export default async function PerfumeDetailsPage({ params }) {
           {/* Price and Stock */}
           <div className="grid gap-4 sm:grid-cols-2">
 
-            <div className="rounded-xl bg-[#FDFBF7] p-4">
+            <div className="rounded-2xl border border-[#E8E1D6]/70 bg-[#FDFBF7] p-4 shadow-sm">
               <p className="text-xs text-[#77716A]">
                 Selling Price
               </p>
@@ -134,7 +135,7 @@ export default async function PerfumeDetailsPage({ params }) {
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#FDFBF7] p-4">
+            <div className="rounded-2xl border border-[#E8E1D6]/70 bg-[#FDFBF7] p-4 shadow-sm">
               <p className="text-xs text-[#77716A]">
                 Previous Price
               </p>
@@ -146,7 +147,7 @@ export default async function PerfumeDetailsPage({ params }) {
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#FDFBF7] p-4">
+            <div className="rounded-2xl border border-[#E8E1D6]/70 bg-[#FDFBF7] p-4 shadow-sm">
               <p className="text-xs text-[#77716A]">
                 Availability
               </p>
@@ -160,7 +161,7 @@ export default async function PerfumeDetailsPage({ params }) {
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#FDFBF7] p-4">
+            <div className="rounded-2xl border border-[#E8E1D6]/70 bg-[#FDFBF7] p-4 shadow-sm">
               <p className="text-xs text-[#77716A]">
                 Product Status
               </p>
@@ -192,6 +193,8 @@ export default async function PerfumeDetailsPage({ params }) {
 
         </div>
       </div>
+
+      <ProductReviews productId={perfume._id.toString()} />
     </section>
   );
 }
