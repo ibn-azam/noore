@@ -2,16 +2,15 @@
 "use client";
 
 import React from "react";
-import {
-  Wallet,
-  ShoppingBag,
-  Package,
-  Users,
-  TrendingUp,
-} from "lucide-react";
+import { Wallet, ShoppingBag, Package, Users } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
 
-function DashboardStats({ orders = [], loading = false }) {
+function DashboardStats({
+  orders = [],
+  totalProducts = null,
+  totalCustomers = null,
+  loading = false,
+}) {
   // Exclude cancelled orders from revenue
   const validOrders = orders.filter(
     (order) => order.orderStatus !== "Cancelled"
@@ -39,14 +38,20 @@ function DashboardStats({ orders = [], loading = false }) {
     },
     {
       title: "Total Products",
-      value: "—",
-      description: "Product data not connected yet",
+      value:
+        totalProducts === null
+          ? "—"
+          : totalProducts.toLocaleString("en-BD"),
+      description: "Perfumes in your collection",
       icon: Package,
     },
     {
       title: "Total Customers",
-      value: "—",
-      description: "Customer data not connected yet",
+      value:
+        totalCustomers === null
+          ? "—"
+          : totalCustomers.toLocaleString("en-BD"),
+      description: "Registered customer accounts",
       icon: Users,
     },
   ];
@@ -82,16 +87,9 @@ function DashboardStats({ orders = [], loading = false }) {
               </div>
             </div>
 
-            <div className="relative mt-4 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#EDF6EE] px-2.5 py-1 text-xs font-semibold text-[#39834A]">
-                <TrendingUp size={13} />
-                Live
-              </span>
-
-              <span className="text-xs text-[#99918A]">
-                {stat.description}
-              </span>
-            </div>
+            <p className="relative mt-4 text-xs text-[#99918A]">
+              {stat.description}
+            </p>
           </div>
           </Reveal>
         );

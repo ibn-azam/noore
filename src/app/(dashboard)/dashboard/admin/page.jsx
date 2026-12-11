@@ -14,11 +14,13 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 function AdminDashboard() {
   const [orders, setOrders] = useState([]);
+  const [totalProducts, setTotalProducts] = useState(null);
+  const [totalCustomers, setTotalCustomers] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const fetchOrders = async () => {
+    const fetchStats = async () => {
       try {
         setLoading(true);
         setError("");
@@ -30,21 +32,54 @@ function AdminDashboard() {
           throw new Error("Authentication token not found.");
         }
 
-        const response = await fetch(`${API_URL}/api/order`, {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-          cache: "no-store",
-        });
+        const headers = {
+          Authorization: `Bearer ${token}`,
+        };
 
-        const data = await response.json();
+        const [ordersResponse, productsResponse, usersResponse] =
+          await Promise.all([
+            fetch(`${API_URL}/api/order`, {
+              method: "GET",
+              headers,
+              cache: "no-store",
+            }),
+            fetch(`${API_URL}/api/perfume`, {
+              method: "GET",
+              headers,
+              cache: "no-store",
+            }).catch(() => null),
+            fetch(`${API_URL}/api/users`, {
+              method: "GET",
+              headers,
+              cache: "no-store",
+            }).catch(() => null),
+          ]);
 
-        if (!response.ok || !data.success) {
-          throw new Error(data.message || "Failed to fetch orders.");
+        const ordersData = await ordersResponse.json();
+
+        if (!ordersResponse.ok || !ordersData.success) {
+          throw new Error(ordersData.message || "Failed to fetch orders.");
         }
 
-        setOrders(data.orders || []);
+        setOrders(ordersData.orders || []);
+
+        // Products/customers are secondary stats: show "—" rather than
+        // failing the whole dashboard if either request fails.
+        if (productsResponse?.ok) {
+          const productsData = await productsResponse.json();
+          setTotalProducts((productsData.perfumes || []).length);
+        }
+
+        if (usersResponse?.ok) {
+          const usersData = await usersResponse.json();
+          const allUsers = usersData.users || [];
+
+          // Exclude admin accounts so "Total Customers" counts only
+          // registered customers (same list shown on the Users page).
+          setTotalCustomers(
+            allUsers.filter((user) => user.role !== "admin").length,
+          );
+        }
       } catch (error) {
         console.error("Admin Dashboard Error:", error);
         setError(error.message || "Something went wrong.");
@@ -53,7 +88,8 @@ function AdminDashboard() {
       }
     };
 
-    fetchOrders();
+    const frame = requestAnimationFrame(() => fetchStats());
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (
@@ -73,7 +109,12 @@ function AdminDashboard() {
         </Reveal>
       ) : (
         <>
-          <DashboardStats orders={orders} loading={loading} />
+          <DashboardStats
+            orders={orders}
+            totalProducts={totalProducts}
+            totalCustomers={totalCustomers}
+            loading={loading}
+          />
 
           <EarningStatistics orders={orders} loading={loading} />
 
